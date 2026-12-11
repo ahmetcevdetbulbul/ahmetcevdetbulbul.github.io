@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RF Filter Designer — in the browser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="designer.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ================= ÜST ÇUBUK ================= -->
+  <header class="topbar card">
+    <div class="field">
+      <label for="presetSel" data-i18n="lblPreset">Example circuit</label>
+      <select id="presetSel"></select>
+    </div>
+    <button class="btn" id="wizardBtn" data-i18n="wizard">Filter wizard</button>
+
+    <div class="sep"></div>
+
+    <div class="field sm"><label for="fStart" data-i18n="lblStart">Start (MHz)</label><input type="number" id="fStart" step="any" min="0.001"></div>
+    <div class="field sm"><label for="fStop" data-i18n="lblStop">Stop (MHz)</label><input type="number" id="fStop" step="any" min="0.001"></div>
+    <div class="field xs"><label for="nPts" data-i18n="lblPoints">Points</label><input type="number" id="nPts" min="2" max="4001" step="1"></div>
+    <div class="field xs"><label for="sweepType" data-i18n="lblSweep">Sweep</label>
+      <select id="sweepType"><option value="linear" data-i18n="linear">linear</option><option value="log" data-i18n="log">log</option></select>
+    </div>
+    <button class="btn primary" id="runBtn" data-i18n="run">▶ Simulate</button>
+
+    <div class="spacer"></div>
+
+    <div class="seg seg-lang" id="langSeg" hidden role="group" aria-label="Language">
+      <button data-lang="en" class="on">EN</button><button data-lang="tr">TR</button>
+    </div>
+    <div class="menu" id="fileMenu">
+      <button class="btn" id="fileBtn" data-i18n="file">File ▾</button>
+      <div class="menu-pop" id="filePop" hidden>
+        <button data-act="save" data-i18n="saveProj">Save project (.json)</button>
+        <button data-act="open" data-i18n="openProj">Open project…</button>
+        <button data-act="s2p" data-i18n="exportS2p">Export Touchstone (.sNp)</button>
+        <button data-act="svg" data-i18n="exportSvg">Export schematic (.svg)</button>
+        <button data-act="reset" data-i18n="resetAll">Reset to default example</button>
+      </div>
+    </div>
+    <input type="file" id="fileIn" accept=".json,application/json" hidden>
+  </header>
+
+  <!-- ================= ÇALIŞMA ALANI ================= -->
+  <div class="workspace">
+
+    <aside class="palette card" id="palette">
+      <h3 data-i18n="palTitle">Components</h3>
+      <div id="palItems"></div>
+    </aside>
+
+    <section class="canvas-card card">
+      <div class="canvas-tools">
+        <button class="tool" id="tUndo" data-i18n-title="undo" title="Undo (Ctrl+Z)">↶</button>
+        <button class="tool" id="tRedo" data-i18n-title="redo" title="Redo (Ctrl+Y)">↷</button>
+        <span class="tsep"></span>
+        <button class="tool" id="tRotate" data-i18n-title="rotate" title="Rotate 90° (R)">⟳</button>
+        <button class="tool" id="tDup" data-i18n-title="dup" title="Duplicate (D)">⧉</button>
+        <button class="tool danger" id="tDel" data-i18n-title="del" title="Delete (Del)">🗑</button>
+        <span class="tsep"></span>
+        <button class="tool" id="tZoomIn" title="Zoom in">＋</button>
+        <button class="tool" id="tZoomOut" title="Zoom out">－</button>
+        <button class="tool" id="tFit" data-i18n-title="fit" title="Fit to view">⤢</button>
+        <button class="tool" id="tClear" data-i18n-title="clear" title="Clear schematic">✕</button>
+        <div class="hint-inline" data-i18n="canvasHint">Drag parts in · drag from a pin to wire · wheel+Ctrl zooms</div>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <svg id="sch" tabindex="0" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="gridPat" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" fill="none" stroke="rgba(255,255,255,.055)" stroke-width="1"/>
+            </pattern>
+            <pattern id="gridPatBig" width="100" height="100" patternUnits="userSpaceOnUse">
+              <path d="M100 0H0V100" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <g id="vp">
+            <rect id="gridRect" x="-4000" y="-4000" width="8000" height="8000" fill="url(#gridPat)"/>
+            <rect x="-4000" y="-4000" width="8000" height="8000" fill="url(#gridPatBig)"/>
+            <g id="wiresG"></g>
+            <g id="compsG"></g>
+            <g id="overG"></g>
+          </g>
+        </svg>
+        <div class="statusbar" id="status"></div>
+      </div>
+    </section>
+
+    <aside class="inspector card" id="inspector">
+      <h3 data-i18n="inspTitle">Properties</h3>
+      <div id="inspBody"></div>
+    </aside>
+
+  </div>
+
+  <!-- ================= SONUÇLAR ================= -->
+  <section class="results card">
+    <div class="card-head">
+      <h2><span class="dot"></span><span data-i18n="resTitle">Results</span></h2>
+      <div class="head-right">
+        <div class="msg" id="simMsg"></div>
+        <button class="btn small" id="addPlot" data-i18n="addPlot">＋ Add plot</button>
+      </div>
+    </div>
+    <div class="warnings" id="warnings"></div>
+    <div class="measures" id="measures"></div>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+</div>
+
+<!-- ================= FİLTRE SİHİRBAZI ================= -->
+<div class="modal" id="wizModal" hidden>
+  <div class="modal-box card">
+    <div class="card-head"><h2 data-i18n="wizTitle">Filter wizard</h2><button class="tool" id="wizClose" aria-label="Close">✕</button></div>
+    <div class="wiz-grid">
+      <div class="field"><label data-i18n="wizFamily">Approximation</label>
+        <select id="wFamily"><option value="butterworth" data-i18n="butter">Butterworth (maximally flat)</option><option value="chebyshev" data-i18n="cheby">Chebyshev (equiripple)</option></select></div>
+      <div class="field"><label data-i18n="wizResp">Response</label>
+        <select id="wResp"><option value="lp" data-i18n="lp">Low-pass</option><option value="hp" data-i18n="hp">High-pass</option><option value="bp" data-i18n="bp">Band-pass</option></select></div>
+      <div class="field"><label for="wN" data-i18n="wizOrder">Order n</label><input type="number" id="wN" min="1" max="9" step="1" value="3"></div>
+      <div class="field" id="wRippleF"><label for="wRipple" data-i18n="wizRipple">Passband ripple (dB)</label><input type="number" id="wRipple" min="0.01" max="3" step="0.01" value="0.5"></div>
+      <div class="field"><label for="wZ0" data-i18n="wizZ0">Z0 (Ω)</label><input type="number" id="wZ0" min="1" step="any" value="50"></div>
+      <div class="field" id="wFcF"><label for="wFc" data-i18n="wizFc">Cutoff fc (GHz)</label><input type="number" id="wFc" min="0.001" step="any" value="1"></div>
+      <div class="field" id="wF1F" hidden><label for="wF1" data-i18n="wizF1">Lower edge f1 (GHz)</label><input type="number" id="wF1" min="0.001" step="any" value="0.9"></div>
+      <div class="field" id="wF2F" hidden><label for="wF2" data-i18n="wizF2">Upper edge f2 (GHz)</label><input type="number" id="wF2" min="0.001" step="any" value="1.1"></div>
+    </div>
+    <div class="wiz-preview" id="wizPreview"></div>
+    <div class="hint" id="wizHint"></div>
+    <div class="modal-actions">
+      <button class="btn" id="wizCancel" data-i18n="cancel">Cancel</button>
+      <button class="btn primary" id="wizGo" data-i18n="generate">Generate schematic</button>
+    </div>
+  </div>
+</div>
+
+<script src="rf-core.js"></script>
+<script src="rf-synth.js"></script>
+<script src="designer.js"></script>
+</body>
+</html>
