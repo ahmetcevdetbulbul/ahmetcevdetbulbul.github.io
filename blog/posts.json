@@ -1,5 +1,19 @@
 [
   {
+    "slug": "rf-filter-designer-interactive",
+    "title": "From Schematic to S-Parameters: Nodal-Admittance Analysis, Wave-Source Extraction and Microstrip Models for Interactive RF Filter Design",
+    "date": "2026-12-12",
+    "excerpt": "A schematic-based RF filter simulator that runs entirely in your browser — build or synthesize filters, sweep S-parameters live, and read the mathematics behind every step, validated against the original Python solver.",
+    "tags": [
+      "RF Engineering",
+      "Filter Design",
+      "Signal Processing",
+      "JavaScript"
+    ],
+    "title_tr": "Şematikten S-Parametrelerine: İnteraktif RF Filtre Tasarımı için Nodal Admitans Analizi, Dalga-Kaynağı Yöntemi ve Mikroşerit Modelleri",
+    "excerpt_tr": "Tamamen tarayıcında çalışan, şematik tabanlı bir RF filtre simülatörü — filtre kur ya da sentezle, S-parametrelerini canlı tara ve her adımın arkasındaki matematiği oku; orijinal Python çözücüyle doğrulandı."
+  },
+  {
     "slug": "lunar-lander-rl-interactive",
     "title": "Client-Side Proximal Policy Optimization for Discrete-Action Lunar Landing: Implementation, Learning Dynamics, and a Stochastic–Deterministic Evaluation Gap",
     "date": "2026-10-14",
