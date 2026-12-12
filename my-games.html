@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Games — ConnectL, GateWeaver, Neon Blast | Ahmet Cevdet Bülbül</title>
+<meta name="description" content="Games I design and build as Ludexa Studio: ConnectL, GateWeaver and Neon Blast: Space Idle — procedural puzzles, logic-gate challenges and a neon boss-fight survivor, all live on Google Play.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="My Games — Ahmet Cevdet Bülbül">
+<meta property="og:description" content="Three Android games, one studio. Procedural puzzles, logic gates and neon boss fights.">
+<meta property="og:url" content="https://ahmetcevdetbulbul.github.io/my-games.html">
+<meta property="og:image" content="https://ahmetcevdetbulbul.github.io/assets/neon-blast/feature.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/my-games.css">
+</head>
+<body>
+
+<canvas id="galaxy" data-cx=".5" data-cy=".3" aria-hidden="true"></canvas>
+
+<header class="g-nav">
+  <a class="back" href="index.html">← Portfolio</a>
+  <nav>
+    <a href="#neonblast">Neon Blast</a>
+    <a href="#connectl">ConnectL</a>
+    <a href="#gateweaver">GateWeaver</a>
+    <a href="#craft">The craft</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="eyebrow">Ludexa Studio · Android games</span>
+  <h1>Games I <span class="grad">build.</span></h1>
+  <p class="lead">Puzzles that generate themselves, bosses with phases, economies tuned by hand. I design, code, balance and ship every part — and then I publish it.</p>
+  <ul class="stats">
+    <li><b data-count="3">0</b><span>games on Google Play</span></li>
+    <li><b>∞</b><span>procedurally generated puzzles</span></li>
+    <li><b data-count="10" data-plus="1">0</b><span>boss fights designed</span></li>
+    <li><b data-count="3">0</b><span>planets, 3 hazard rule-sets</span></li>
+  </ul>
+  <div class="scroll-hint"><i></i> scroll</div>
+</section>
+
+<!-- NEON BLAST -->
+<section id="neonblast" class="game" style="--a:#22d3ee;--b:#a855f7;--c:#ec4899">
+  <div class="game-head">
+    <img class="gicon" src="assets/games/neonblast/icon.webp" alt="Neon Blast icon" width="88" height="88">
+    <div>
+      <span class="chip-new">Brand new</span>
+      <h2>Neon Blast: Space Idle</h2>
+      <p class="tag">Save the universe.</p>
+    </div>
+  </div>
+  <div class="gallery" data-gallery>
+    <img src="assets/games/neonblast/s5.webp" alt="Neon Blast key art" loading="lazy">
+    <img src="assets/games/neonblast/s1.webp" alt="Neon Blast main menu" loading="lazy">
+    <img src="assets/games/neonblast/s3.webp" alt="Neon Blast gameplay with range circle and enemies" loading="lazy">
+    <img src="assets/games/neonblast/s4.webp" alt="Neon Blast Journey Home mode" loading="lazy">
+    <img src="assets/games/neonblast/s6.webp" alt="Neon Blast Emberfall gameplay" loading="lazy">
+    <img src="assets/games/neonblast/s7.webp" alt="Neon Blast ship hangar" loading="lazy">
+    <img src="assets/games/neonblast/s8.webp" alt="Neon Blast planets screen" loading="lazy">
+  </div>
+  <div class="game-body">
+    <p class="desc">A fast-paced arcade survival game where you blast waves of geometric enemies while your power grows even when you're away. Drag to dodge, the ship fires on its own, and bosses with real phases wait on three planets.</p>
+    <div class="did">
+      <h3>What I built</h3>
+      <ul>
+        <li><b>Boss framework</b> — phases at 70/40/15%, telegraphed attacks, multi-bar health, rebirths and revives. All numbers live in one tuning file.</li>
+        <li><b>Planet rules</b> — ice fields freeze, lava ignites, gravity wells pull. Frost / Ember / Gravity elements interact (frozen + ember = shatter).</li>
+        <li><b>Economy</b> — offline income, chests, upgrade curves; a full price catalogue tuned on paper and reviewed before a single coin changed.</li>
+        <li><b>Engine</b> — Kotlin + Jetpack Compose Canvas, pooled bullets & particles, glow shaders, EN/TR localisation.</li>
+        <li><b>Retention</b> — daily challenge, Core Defense mode, Journey Home mode, leaderboards.</li>
+      </ul>
+    </div>
+    <div class="tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Game balance</span><span>Boss design</span><span>Idle systems</span></div>
+    <div class="cta">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.ludexstudio.neonpulse" target="_blank" rel="noopener">▶ Get it on Google Play</a>
+      <a class="btn ghost" href="neon-blast.html">Play the browser demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECTL -->
+<section id="connectl" class="game rev" style="--a:#fb923c;--b:#14b8a6;--c:#818cf8">
+  <div class="game-head">
+    <img class="gicon" src="assets/games/connectl/icon.webp" alt="ConnectL icon" width="88" height="88">
+    <div>
+      <span class="chip">Puzzle</span>
+      <h2>ConnectL</h2>
+      <p class="tag">Connect the numbers. Find the best path.</p>
+    </div>
+  </div>
+  <div class="gallery" data-gallery>
+    <img src="assets/games/connectl/s1.webp" alt="ConnectL main menu" loading="lazy">
+    <img src="assets/games/connectl/s2.webp" alt="ConnectL puzzle board" loading="lazy">
+    <img src="assets/games/connectl/s4.webp" alt="ConnectL gameplay mid-puzzle" loading="lazy">
+    <img src="assets/games/connectl/s3.webp" alt="ConnectL promo art" loading="lazy">
+  </div>
+  <div class="game-body">
+    <p class="desc">A modern one-line puzzle: connect all the dots in order without retracing your steps. Each round brings a freshly generated board — no two games are ever the same — and the clock is always running.</p>
+    <div class="did">
+      <h3>What I built</h3>
+      <ul>
+        <li><b>Procedural level generation</b> — every board is built on the fly and is guaranteed solvable.</li>
+        <li><b>Validation algorithms</b> — path checking and puzzle verification so no player ever hits an impossible level.</li>
+        <li><b>Scalable difficulty</b> — grids and numbering ramp up for endless, fair progression.</li>
+        <li><b>Shipping</b> — Google Play Leaderboards, store listing, privacy policy and terms.</li>
+      </ul>
+    </div>
+    <div class="tags"><span>Java</span><span>Android</span><span>Procedural generation</span><span>Algorithms</span></div>
+    <div class="cta">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.ludexa.connectl" target="_blank" rel="noopener">▶ Get it on Google Play</a>
+    </div>
+  </div>
+</section>
+
+<!-- GATEWEAVER -->
+<section id="gateweaver" class="game" style="--a:#00ff95;--b:#06b6d4;--c:#3b82f6">
+  <div class="game-head">
+    <img class="gicon" src="assets/games/gateweaver/icon.webp" alt="GateWeaver icon" width="88" height="88">
+    <div>
+      <span class="chip">Logic puzzle</span>
+      <h2>GateWeaver</h2>
+      <p class="tag">Weave the gates. Beat the circuit.</p>
+    </div>
+  </div>
+  <div class="gallery" data-gallery>
+    <img src="assets/games/gateweaver/s1.webp" alt="GateWeaver main menu" loading="lazy">
+    <img src="assets/games/gateweaver/s2.webp" alt="GateWeaver easy circuit with OR and XOR gates" loading="lazy">
+    <img src="assets/games/gateweaver/s3.webp" alt="GateWeaver medium circuit" loading="lazy">
+    <img src="assets/games/gateweaver/s5.webp" alt="GateWeaver blank board to wire" loading="lazy">
+    <img src="assets/games/gateweaver/s4.webp" alt="GateWeaver how to play and gate rules" loading="lazy">
+  </div>
+  <div class="game-body">
+    <p class="desc">Logic gates as an elegant puzzle. Place AND, OR, NOT, XOR, NAND, NOR and SPLIT gates, wire them up and reproduce the target outputs — plan ahead like an engineer. Fully offline, no account needed.</p>
+    <div class="did">
+      <h3>What I built</h3>
+      <ul>
+        <li><b>Circuit evaluator</b> — a live logic-gate simulator that checks your wiring against the target truth table.</li>
+        <li><b>Level generator</b> — new circuits at Easy, Medium and Hard, each with real constraints on gate usage.</li>
+        <li><b>Engineering-flavoured design</b> — the electrical-engineering background, turned into something you can play in two minutes.</li>
+        <li><b>Shipping</b> — store assets, privacy policy and terms; offline-first.</li>
+      </ul>
+    </div>
+    <div class="tags"><span>Java</span><span>Android</span><span>Digital logic</span><span>Puzzle design</span></div>
+    <div class="cta">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.ludexa.gateweaver" target="_blank" rel="noopener">▶ Get it on Google Play</a>
+    </div>
+  </div>
+</section>
+
+<!-- CRAFT -->
+<section id="craft" class="craft">
+  <span class="eyebrow">The craft</span>
+  <h2>What goes into a game</h2>
+  <p class="lead">Three different genres, one way of working: build the system, tune it with numbers, polish until it feels good, and ship it.</p>
+  <div class="craft-grid">
+    <article><i>🧩</i><h3>Generation & solvability</h3><p>Boards and circuits that create themselves — and are proven solvable before the player sees them.</p></article>
+    <article><i>⚖️</i><h3>Balance & economy</h3><p>Every price, health bar and drop rate lives in a tuning table. Changes are proposed, reviewed, then applied.</p></article>
+    <article><i>👾</i><h3>Boss & encounter design</h3><p>Phases, telegraphs, weaknesses, rebirths — fights that teach the player what to do next.</p></article>
+    <article><i>⚡</i><h3>Performance</h3><p>Object pooling, lean render loops and glow that falls back gracefully on older phones.</p></article>
+    <article><i>✨</i><h3>Feel & polish</h3><p>Neon glow, particles, haptics, audio cues — with reduce-effects and shake toggles for comfort.</p></article>
+    <article><i>🚀</i><h3>Ship it</h3><p>Store listing, privacy policy, terms, leaderboards, daily challenges: the whole path from idea to live on Google Play.</p></article>
+  </div>
+</section>
+
+<section class="final">
+  <h2>Want to play?</h2>
+  <p>All three are free on Google Play.</p>
+  <div class="cta center">
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.ludexstudio.neonpulse" target="_blank" rel="noopener">Neon Blast</a>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.ludexa.connectl" target="_blank" rel="noopener">ConnectL</a>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.ludexa.gateweaver" target="_blank" rel="noopener">GateWeaver</a>
+  </div>
+  <p class="note"><a href="index.html">← Back to portfolio</a> · <a href="mailto:bulbulahmetcevdet@gmail.com">Say hi</a></p>
+</section>
+
+</main>
+
+<div class="lightbox" id="lb" hidden>
+  <button class="lb-x" aria-label="Close">✕</button>
+  <button class="lb-n prev" aria-label="Previous">‹</button>
+  <img alt="">
+  <button class="lb-n next" aria-label="Next">›</button>
+</div>
+
+<script src="js/galaxy.js"></script>
+<script src="js/my-games.js"></script>
+</body>
+</html>

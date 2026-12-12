@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Blast: Space Idle — Brand New Android Game | Ahmet Cevdet Bülbül</title>
+<meta name="description" content="Neon Blast: a brand-new neon top-down survivor for Android. Save the universe — fight bosses across three planets and build your ship. Play a live demo right here, then get it on Google Play.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Neon Blast — Brand New on Google Play">
+<meta property="og:description" content="Save the universe. Try the live demo.">
+<meta property="og:url" content="https://ahmetcevdetbulbul.github.io/neon-blast.html">
+<meta property="og:image" content="https://ahmetcevdetbulbul.github.io/assets/neon-blast/feature.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ahmetcevdetbulbul.github.io/assets/neon-blast/feature.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/neon-blast.css">
+</head>
+<body class="theme-kryos">
+
+<canvas id="galaxy" aria-hidden="true"></canvas>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow g1" aria-hidden="true"></div>
+<div class="bg-glow g2" aria-hidden="true"></div>
+
+<header class="nb-nav">
+  <a class="nb-back" href="index.html#projects">← Portfolio</a>
+  <a class="nb-back" href="my-games.html">All my games</a>
+  <nav>
+    <a href="#play">Play demo</a>
+    <a href="#build">Hangar</a>
+    <a href="#features">Features</a>
+    <a href="#worlds">Worlds</a>
+    <a href="#bosses">Bosses</a>
+    <a class="nb-nav-cta" href="https://play.google.com/store/apps/details?id=com.ludexstudio.neonpulse" target="_blank" rel="noopener">Get it on Google Play</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <span class="badge-new"><i></i> Brand new · Out now on Google Play</span>
+    <h1><span class="t-neon">NEON</span><span class="t-blast">BLAST</span></h1>
+    <p class="tagline">Save the Universe.</p>
+    <p class="lead">Neon Blast: Space Idle is a fast-paced arcade survival game for Android. Blast waves of geometric enemies while your power keeps growing even when you're away — from the first neon swarm to planet-sized bosses.</p>
+    <div class="cta-row">
+      <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.ludexstudio.neonpulse" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3.6 2.3a1.5 1.5 0 0 0-.6 1.2v17a1.5 1.5 0 0 0 .6 1.2L13.3 12 3.6 2.3zm10.4 10.4-2.7 2.7 6.6 3.8c.9.5 1.9-.2 1.9-1.2v-.2L14 12.7zM17.9 5.8 11.3 9.6 14 12.3l5.5-3.1v-.2c0-1-1-1.7-1.6-1.2zM12 11.1 3.9 3l9 5.2L12 11.1z"/></svg>
+        <span><small>GET IT ON</small>Google Play</span>
+      </a>
+      <a class="btn-ghost" href="#play">▶ Try the live demo</a>
+    </div>
+    <ul class="hero-stats">
+      <li><b>3</b><span>Planets</span></li>
+      <li><b>10+</b><span>Bosses</span></li>
+      <li><b>4</b><span>Weapons</span></li>
+      <li><b>Free</b><span>to play</span></li>
+    </ul>
+  </div>
+  <div class="hero-art">
+    <div class="art-frame">
+      <img src="assets/neon-blast/feature.png" alt="Neon Blast key art: a glowing neon ship surrounded by geometric enemies" width="1024" height="500">
+      <img class="art-icon" src="assets/neon-blast/icon.png" alt="Neon Blast app icon" width="96" height="96">
+    </div>
+  </div>
+</section>
+
+<!-- LIVE DEMO -->
+<section id="play" class="demo">
+  <div class="sec-head">
+    <span class="eyebrow">Interactive</span>
+    <h2>Play a slice of it. Right now.</h2>
+    <p>This is a miniature of the real game, running in your browser. Move with your mouse, finger, or <kbd>WASD</kbd> / arrow keys — the ship auto-fires at the nearest enemy.</p>
+  </div>
+
+  <div class="demo-layout">
+    <div class="stage" id="stage">
+      <canvas id="game" aria-label="Neon Blast live demo"></canvas>
+
+      <div class="hud" id="hud">
+        <div class="hud-l">
+          <div class="hp"><i id="hpFill"></i></div>
+          <div class="hud-row"><span>SCORE <b id="score">0</b></span><span>COINS <b id="coins">0</b></span><span id="levelPill">LV <b id="lvl">1</b></span></div>
+        </div>
+        <button class="icon-btn" id="muteBtn" title="Sound on/off" aria-label="Toggle sound">🔊</button>
+      </div>
+
+      <div class="bossbar" id="bossbar" hidden><span id="bossName">BOSS</span><div><i id="bossFill"></i></div></div>
+      <div class="toast" id="toast"></div>
+
+      <div class="overlay" id="startOv">
+        <h3>Ready, pilot?</h3>
+        <p>Pick a world and a weapon on the right,<br>then launch.</p>
+        <button class="btn-play small" id="startBtn">▶ Launch</button>
+      </div>
+
+      <div class="overlay" id="overOv" hidden>
+        <h3>Signal lost</h3>
+        <p id="overTxt"></p>
+        <div class="over-btns">
+          <button class="btn-play small" id="againBtn">↻ Try again</button>
+          <a class="btn-ghost small" href="https://play.google.com/store/apps/details?id=com.ludexstudio.neonpulse" target="_blank" rel="noopener">Get the full game</a>
+        </div>
+      </div>
+
+      <div class="overlay" id="upOv" hidden>
+        <h3>Level up!</h3>
+        <p>Choose an upgrade</p>
+        <div class="cards" id="cards"></div>
+      </div>
+    </div>
+
+    <aside class="panel">
+      <h4>World</h4>
+      <div class="chips" id="worldChips">
+        <button class="chip active" data-world="kryos"><i style="--c:#22d3ee"></i>Kryos</button>
+        <button class="chip" data-world="emberfall"><i style="--c:#fb923c"></i>Emberfall</button>
+        <button class="chip" data-world="voidreach"><i style="--c:#a855f7"></i>Voidreach</button>
+      </div>
+      <p class="mod" id="worldMod"></p>
+
+      <h4>Weapon</h4>
+      <div class="chips col" id="weaponChips">
+        <button class="chip active" data-weapon="cannon"><i style="--c:#facc15"></i><span>Auto Cannon<small>Reliable single shot</small></span></button>
+        <button class="chip" data-weapon="zapper"><i style="--c:#22d3ee"></i><span>Zapper<small>Instant arc, chills enemies</small></span></button>
+        <button class="chip" data-weapon="rockets"><i style="--c:#fb923c"></i><span>Rockets<small>Slow, explosive splash</small></span></button>
+        <button class="chip" data-weapon="bsg"><i style="--c:#ec4899"></i><span>Big Space Gun<small>Wide 5-way spread</small></span></button>
+      </div>
+
+      <div class="legend">
+        <b>Enemies</b>
+        <span><i class="sh tri"></i>Triangle — rushes</span>
+        <span><i class="sh dia"></i>Diamond — tougher</span>
+        <span><i class="sh hex"></i>Hexagon — zig-zag tank</span>
+        <span><i class="sh star"></i>Star — orbits you</span>
+        <span class="hint">Every 30 kills a boss arrives. Defeat it for a coin ring.</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- BUILD YOUR SHIP -->
+<section id="build" class="build">
+  <div class="sec-head">
+    <span class="eyebrow">Hangar</span>
+    <h2>Build your ship</h2>
+    <p>Somewhere beyond the stars, your ship waits to be built. Swap engines, weapons and shields — your pick flies straight into the demo above.</p>
+  </div>
+  <div class="build-wrap">
+    <div class="build-stage">
+      <canvas id="buildCv" width="420" height="320" aria-label="Your ship preview"></canvas>
+    </div>
+    <div class="build-side">
+      <div class="seg" id="buildTabs">
+        <button data-t="engine" class="active">ENGINE</button>
+        <button data-t="weapon">WEAPON</button>
+        <button data-t="shield">SHIELD</button>
+      </div>
+      <div class="part-list" id="buildList"></div>
+      <a class="btn-ghost small" href="#play">▶ Fly it in the demo</a>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="features">
+  <div class="sec-head">
+    <span class="eyebrow">What's inside</span>
+    <h2>Built for "one more run"</h2>
+  </div>
+  <div class="feat-grid">
+    <article class="feat"><div class="ico">⚡</div><h3>Auto-fire survival</h3><p>Pure movement skill: drag to weave through the swarm while your ship locks on and fires. Easy to learn, hard to put down.</p></article>
+    <article class="feat"><div class="ico">🛠️</div><h3>Build Your Ship</h3><p>Mix hulls, engines, shields and weapons. Every part changes how bullets look, fly and hit — and how the run feels.</p></article>
+    <article class="feat"><div class="ico">🌌</div><h3>Journey Home</h3><p>A vertical-scrolling space run with enemy fleets, breakable asteroids and a kilometer counter ticking down to home.</p></article>
+    <article class="feat"><div class="ico">👾</div><h3>Boss fights with phases</h3><p>Telegraphed attacks, multi-bar health, rebirths and revives. Each boss has a weakness — learn it, exploit it.</p></article>
+    <article class="feat"><div class="ico">🎨</div><h3>Skins & characters</h3><p>Four characters with different stats and silhouettes, plus skins — even a paintable "Your Paint" ship.</p></article>
+    <article class="feat"><div class="ico">🎮</div><h3>Your controls</h3><p>Drag-to-move or a floating joystick with adjustable sensitivity. Reduced-effects, haptics and shake toggles included.</p></article>
+  </div>
+</section>
+
+<!-- WORLDS -->
+<section id="worlds" class="worlds">
+  <div class="sec-head">
+    <span class="eyebrow">Three planets</span>
+    <h2>Every world fights back differently</h2>
+    <p>Click a world — the whole page re-tunes to it.</p>
+  </div>
+  <div class="world-tabs" role="tablist">
+    <button class="wtab active" data-w="kryos" role="tab">❄ Kryos</button>
+    <button class="wtab" data-w="emberfall" role="tab">🔥 Emberfall</button>
+    <button class="wtab" data-w="voidreach" role="tab">🌀 Voidreach</button>
+  </div>
+  <div class="world-card" id="worldCard">
+    <div class="w-orb"></div>
+    <div class="w-body">
+      <h3 id="wName"></h3>
+      <p id="wDesc"></p>
+      <ul id="wList"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- BOSSES -->
+<section id="bosses" class="bosses">
+  <div class="sec-head">
+    <span class="eyebrow">Boss roster</span>
+    <h2>Meet a few of the bosses</h2>
+    <p>Hover or tap a card to see its signature move.</p>
+  </div>
+  <div class="boss-grid" id="bossGrid"></div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <img src="assets/neon-blast/icon.png" alt="" width="96" height="96">
+  <h2>Ready to blast?</h2>
+  <p>Free on Google Play. Android phones and tablets.</p>
+  <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.ludexstudio.neonpulse" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M3.6 2.3a1.5 1.5 0 0 0-.6 1.2v17a1.5 1.5 0 0 0 .6 1.2L13.3 12 3.6 2.3zm10.4 10.4-2.7 2.7 6.6 3.8c.9.5 1.9-.2 1.9-1.2v-.2L14 12.7zM17.9 5.8 11.3 9.6 14 12.3l5.5-3.1v-.2c0-1-1-1.7-1.6-1.2zM12 11.1 3.9 3l9 5.2L12 11.1z"/></svg>
+    <span><small>GET IT ON</small>Google Play</span>
+  </a>
+  <p class="small-note credit">Pixel-ship art: "Void" by Baldur / Foozle (CC0).<br>Made by <a href="index.html">Ahmet Cevdet Bülbül</a> · <a href="privacy-policy.html">Privacy</a> · <a href="terms-of-service.html">Terms</a></p>
+</section>
+
+</main>
+
+<script src="js/galaxy.js"></script>
+<script src="js/neon-blast.js"></script>
+</body>
+</html>
