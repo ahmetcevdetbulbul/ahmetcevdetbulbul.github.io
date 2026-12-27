@@ -112,6 +112,8 @@ function lab(root, options) {
         get mode() { return mode; },
         ready() { q("go").disabled = false; },
         message: () => q("message").value.trim(),
+        // for data that grows while we watch
+        end() { if (data) { step = data.events.length - 1; render(); } },
         set(next, autoplay) { pause(); data = next; step = 0; if (autoplay && data) play(); else render(); }
     };
 }

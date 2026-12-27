@@ -194,3 +194,9 @@ html[lang="en"] [data-lang="tr"]{display:none !important;}
 .choice.won{color:#4ade80;font-weight:700;}
 .choice.won i{background:#4ade80;}
 .sample{margin:0 0 6px;padding:9px 12px;border-radius:9px;background:rgba(255,255,255,.04);font:500 14px "Inter",sans-serif;color:#e2e8f0;}
+
+/* training */
+.knobs button{padding:7px 16px;border-radius:9px;border:1px solid transparent;background:#0891b2;color:#fff;font:600 13px "Inter",sans-serif;cursor:pointer;}
+.knobs button:disabled{opacity:.5;cursor:wait;}
+.chart{display:block;width:100%;max-width:520px;margin-bottom:6px;background:#030917;border:1px solid #24385c;border-radius:10px;}
+.shifts td:first-child,.shifts th:first-child{text-align:left;}
