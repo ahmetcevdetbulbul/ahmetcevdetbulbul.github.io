@@ -47,8 +47,8 @@
   <p class="lead" data-lang="en">What happens inside a model when you type a message? Follow every stage with your own sentence: the data on the left, the real C++ code doing it on the right.</p>
 
   <ol class="roadmap">
-    <li class="on"><b>1</b>Tokenization</li>
-    <li><b>2</b>Embedding</li>
+    <li class="on"><a href="#tokenization"><b>1</b>Tokenization</a></li>
+    <li><a href="#embedding"><b>2</b>Embedding</a></li>
     <li><b>3</b><span data-lang="tr">Konum</span><span data-lang="en">Position</span></li>
     <li><b>4</b>Self-attention</li>
     <li><b>5</b>Transformer</li>
@@ -56,11 +56,11 @@
     <li><b>7</b><span data-lang="tr">Eğitim</span><span data-lang="en">Training</span></li>
     <li><b>8</b><span data-lang="tr">Sohbet</span><span data-lang="en">Chat</span></li>
   </ol>
-  <p class="soon" data-lang="tr">Şu an 1. bölüm hazır; diğerleri sırayla eklenecek.</p>
-  <p class="soon" data-lang="en">Part 1 is ready; the others will be added one by one.</p>
+  <p class="soon" data-lang="tr">İlk iki bölüm hazır; diğerleri sırayla eklenecek.</p>
+  <p class="soon" data-lang="en">The first two parts are ready; the others will be added one by one.</p>
 </section>
 
-<section id="tokenization">
+<section id="tokenization" class="part">
   <p class="eyebrow"><span data-lang="tr">Bölüm 1</span><span data-lang="en">Part 1</span></p>
   <h2 class="title">Tokenization</h2>
 
@@ -100,29 +100,29 @@
       <button type="button" role="tab" data-mode="train"><span data-lang="tr">Birleştirmeler nasıl öğrenildi?</span><span data-lang="en">How were the merges learned?</span></button>
     </div>
 
-    <form id="form">
-      <input id="message" type="text" maxlength="120" autocomplete="off" value="Merhaba, yapay zeka öğreniyorum!">
-      <button type="submit" id="go" disabled><span data-lang="tr">Tokenize et</span><span data-lang="en">Tokenize</span></button>
+    <form class="ask" data-role="form">
+      <input data-role="message" aria-label="Message" type="text" maxlength="120" autocomplete="off" value="Merhaba, yapay zeka öğreniyorum!">
+      <button type="submit" data-role="go" disabled><span data-lang="tr">Tokenize et</span><span data-lang="en">Tokenize</span></button>
     </form>
 
     <div class="split">
       <div class="pane">
-        <header><span data-lang="tr">Senin verin</span><span data-lang="en">Your data</span><em id="counter"></em></header>
-        <div id="stage" aria-live="polite"><p class="hint">…</p></div>
+        <header><span data-lang="tr">Senin verin</span><span data-lang="en">Your data</span><em data-role="counter"></em></header>
+        <div class="stage" data-role="stage" aria-live="polite"><p class="hint">…</p></div>
       </div>
       <div class="pane code-pane">
         <header><span>tokenizer.cpp</span><em>C++ → WebAssembly</em></header>
-        <pre id="code"></pre>
+        <pre class="code" data-role="code"></pre>
       </div>
     </div>
 
     <div class="controls">
-      <button type="button" id="first" aria-label="Start">⏮</button>
-      <button type="button" id="prev" aria-label="Previous step">◀</button>
-      <button type="button" id="play" aria-label="Play or pause">▶</button>
-      <button type="button" id="next" aria-label="Next step">▶▶</button>
-      <input type="range" id="seek" min="0" max="0" value="0" aria-label="Step">
-      <select id="speed" aria-label="Speed">
+      <button type="button" data-role="first" aria-label="Start">⏮</button>
+      <button type="button" data-role="prev" aria-label="Previous step">◀</button>
+      <button type="button" data-role="play" aria-label="Play or pause">▶</button>
+      <button type="button" data-role="next" aria-label="Next step">▶▶</button>
+      <input type="range" class="seek" data-role="seek" min="0" max="0" value="0" aria-label="Step">
+      <select class="speed" data-role="speed" aria-label="Speed">
         <option value="1600">0.5×</option>
         <option value="800" selected>1×</option>
         <option value="350">2×</option>
@@ -143,6 +143,88 @@
   </div>
 </section>
 
+<section id="embedding" class="part" hidden>
+  <p class="eyebrow"><span data-lang="tr">Bölüm 2</span><span data-lang="en">Part 2</span></p>
+  <h2 class="title">Embedding</h2>
+
+  <div class="explain" data-lang="tr">
+    <article class="panel">
+      <h3>Numara anlam taşımaz</h3>
+      <p>Token numarası yalnızca sıra numarasıdır: 41 ile 42 numaralı tokenların birbiriyle bir ilgisi yoktur. Bu yüzden her numaraya bir <b>vektör</b>, yani yan yana duran sayılar verilir. Burada her vektör 16 sayıdan oluşuyor; büyük modellerde binlerce.</p>
+    </article>
+    <article class="panel">
+      <h3>Embedding katmanı bir tablodur</h3>
+      <p>Satır sayısı sözlük kadar, sütun sayısı vektör boyu kadardır. Modele bir token girdiğinde yapılan tek işlem, <b>o numaralı satırı kopyalamaktır</b>. Tablodaki sayılar ise eğitimle öğrenilir.</p>
+    </article>
+    <article class="panel">
+      <h3>“Komşunu söyle…”</h3>
+      <p>Aynı yerlerde geçen kelimeler benzer anlamlıdır. <b>word2vec</b>, gerçekten yan yana duran çiftlerin vektörlerini yaklaştırır, rastgele seçilenleri uzaklaştırır. Sonunda hayvanlar bir köşede, renkler başka bir köşede toplanır; bunu ona kimse söylemez.</p>
+    </article>
+  </div>
+
+  <div class="explain" data-lang="en">
+    <article class="panel">
+      <h3>A number carries no meaning</h3>
+      <p>A token id is only a position in a list: tokens 41 and 42 have nothing to do with each other. So every id gets a <b>vector</b>, a list of numbers. Here each vector has 16 of them; large models use thousands.</p>
+    </article>
+    <article class="panel">
+      <h3>The embedding layer is a table</h3>
+      <p>It has one row per vocabulary entry and one column per number. When a token enters the model, the only operation is <b>copying the row with that id</b>. The numbers inside the table are learned by training.</p>
+    </article>
+    <article class="panel">
+      <h3>Know a word by its company</h3>
+      <p>Words used in the same places mean similar things. <b>word2vec</b> pulls together the vectors of pairs that really appear side by side and pushes random pairs apart. Animals end up in one corner and colours in another, without anyone saying so.</p>
+    </article>
+  </div>
+
+  <div class="lab panel">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-mode="lookup" class="on"><span data-lang="tr">Mesajının vektörleri</span><span data-lang="en">Vectors of your message</span></button>
+      <button type="button" role="tab" data-mode="learn"><span data-lang="tr">Anlam nasıl öğrenilir?</span><span data-lang="en">How is meaning learned?</span></button>
+    </div>
+
+    <form class="ask" data-role="form">
+      <input data-role="message" aria-label="Message" type="text" maxlength="120" autocomplete="off" value="Küçük kedi süt içiyor.">
+      <button type="submit" data-role="go" disabled><span data-lang="tr">Vektöre çevir</span><span data-lang="en">To vectors</span></button>
+    </form>
+
+    <div class="split">
+      <div class="pane">
+        <header><span data-lang="tr">Senin verin</span><span data-lang="en">Your data</span><em data-role="counter"></em></header>
+        <div class="stage" data-role="stage" aria-live="polite"><p class="hint">…</p></div>
+      </div>
+      <div class="pane code-pane">
+        <header><span>embedding.cpp</span><em>C++ → WebAssembly</em></header>
+        <pre class="code" data-role="code"></pre>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" data-role="first" aria-label="Start">⏮</button>
+      <button type="button" data-role="prev" aria-label="Previous step">◀</button>
+      <button type="button" data-role="play" aria-label="Play or pause">▶</button>
+      <button type="button" data-role="next" aria-label="Next step">▶▶</button>
+      <input type="range" class="seek" data-role="seek" min="0" max="0" value="0" aria-label="Step">
+      <select class="speed" data-role="speed" aria-label="Speed">
+        <option value="1600">0.5×</option>
+        <option value="800" selected>1×</option>
+        <option value="350">2×</option>
+        <option value="120">6×</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="papers panel">
+    <h3><span data-lang="tr">Orijinal makaleler</span><span data-lang="en">Original papers</span></h3>
+    <ul>
+      <li><a href="https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf" target="_blank" rel="noopener">A Neural Probabilistic Language Model</a><span>Bengio, Ducharme, Vincent, Jauvin · 2003</span></li>
+      <li><a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">Efficient Estimation of Word Representations in Vector Space</a><span>Mikolov et al. · Google · 2013 · word2vec</span></li>
+      <li><a href="https://arxiv.org/abs/1310.4546" target="_blank" rel="noopener">Distributed Representations of Words and Phrases and their Compositionality</a><span>Mikolov et al. · Google · 2013 · negative sampling</span></li>
+      <li><a href="https://nlp.stanford.edu/pubs/glove.pdf" target="_blank" rel="noopener">GloVe: Global Vectors for Word Representation</a><span>Pennington, Socher, Manning · Stanford · 2014</span></li>
+    </ul>
+  </div>
+</section>
+
 </main>
 
 <footer>© 2026 Ahmet Cevdet Bülbül</footer>
@@ -150,6 +232,10 @@
 <script src="js/neural-network.js"></script>
 <script src="js/cursor.js"></script>
 <script src="ai/tokenizer/tokenizer.js"></script>
+<script src="ai/embedding/embedding.js"></script>
+<script src="js/ai-lab.js"></script>
 <script src="js/ai.js"></script>
+<script src="js/ai-embed.js"></script>
+<script>AI.init();</script>
 </body>
 </html>

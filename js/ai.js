@@ -3,15 +3,10 @@
 "use strict";
 
 const MERGES = 500;
-const $ = id => document.getElementById(id);
-const stage = $("stage"), codeBox = $("code"), seek = $("seek"), playBtn = $("play");
+const { el, file } = AI;
+const root = document.getElementById("tokenization");
 
-let lang = "tr";
-try { lang = localStorage.getItem("blog-lang") === "en" ? "en" : "tr"; } catch (e) { /* private mode */ }
-
-let tk = null, training = null, encoded = null;
-let mode = "encode", step = 0, timer = null;
-const lines = {};           // event name -> code line elements
+let tk = null, training = null, encoded = null, failed = false;
 
 const T = {
     tr: {
@@ -46,52 +41,15 @@ const T = {
     }
 };
 
-function el(tag, cls, text) {
-    const e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text !== undefined) e.textContent = text;
-    return e;
-}
-
 function tiles(symbols, marked) {
     const row = el("div", "tiles");
     symbols.forEach((s, i) => row.append(el("span", marked && marked.includes(i) ? "tile hot" : "tile", s)));
     return row;
 }
 
-/* ---------- source code panel ---------- */
-function showCode(source) {
-    const keywords = /\b(const|std|auto|for|if|while|break|return|void|bool|int|struct|static|unsigned|char|size_t|continue|using)\b/g;
-    codeBox.textContent = "";
-    source.replace(/\r/g, "").split("\n").forEach(raw => {
-        if (/^\s*TRACE_/.test(raw) || raw.includes('#include "trace.h"')) return;
-        const tags = [...raw.matchAll(/\/\/@(\w+)/g)].map(m => m[1]);
-        const text = raw.replace(/\s*\/\/@\w+/g, "");
-        const line = el("span", "line");
-        const at = text.indexOf("//");
-        const body = at < 0 ? text : text.slice(0, at);
-        // keywords only: everything goes in as text nodes, never as HTML
-        body.split(keywords).forEach((part, i) => line.append(i % 2 ? el("i", "kw", part) : document.createTextNode(part)));
-        if (at >= 0) line.append(el("i", "cm", text.slice(at)));
-        tags.forEach(t => (lines[t] = lines[t] || []).push(line));
-        codeBox.append(line);
-    });
-}
-
-function highlight(kind) {
-    codeBox.querySelectorAll(".line.on").forEach(l => l.classList.remove("on"));
-    const hit = lines[kind] || [];
-    hit.forEach(l => l.classList.add("on"));
-    if (hit.length) {
-        // scroll only the code panel, never the page; show the last block (the call site)
-        const target = hit[hit.length - 1];
-        codeBox.scrollTo({ top: target.offsetTop - codeBox.clientHeight / 2, behavior: "smooth" });
-    }
-}
-
 /* ---------- left panel ---------- */
-function renderEncode(events, upto) {
-    const t = T[lang], e = events[upto];
+function renderEncode(stage, events, upto) {
+    const t = T[AI.lang], e = events[upto];
     const words = events[0].k === "words" ? events[0].words : [];
     const done = events.slice(0, upto + 1).filter(x => x.k === "id");
 
@@ -104,7 +62,7 @@ function renderEncode(events, upto) {
     else if (e.k === "pick") { text = t.pick(e.s[e.at], e.s[e.at + 1], e.rank + 1); view = tiles(e.s, [e.at, e.at + 1]); }
     else if (e.k === "apply") { text = t.apply(e.s[e.at]); view = tiles(e.s, [e.at]); }
     else if (e.k === "id") { text = t.id(e.token, e.id); view = tiles([e.token], [0]); }
-    else text = t.done([...$("message").value].length, e.count);
+    else text = t.done([...panel.message()].length, e.count);
 
     const out = el("div", "output");
     done.forEach((x, i) => {
@@ -121,8 +79,8 @@ function renderEncode(events, upto) {
     if (e.k === "done") stage.append(el("code", "ids", "[" + encoded.ids.join(", ") + "]"));
 }
 
-function renderTrain(events, upto) {
-    const t = T[lang], e = events[upto];
+function renderTrain(stage, events, upto) {
+    const t = T[AI.lang], e = events[upto];
     stage.textContent = "";
     if (e.k === "start") {
         stage.append(el("p", "say", t.start(e.vocab, e.words)));
@@ -149,105 +107,38 @@ function renderTrain(events, upto) {
     }
 }
 
-/* ---------- playback ---------- */
-const trace = () => mode === "encode" ? encoded : training;
-
-function render() {
-    const data = trace();
-    if (!data || !data.events.length) {
-        stage.textContent = "";
-        stage.append(el("p", "hint", tk ? T[lang].empty : T[lang].loading));
-        $("counter").textContent = "";
-        highlight("");
-        return;
-    }
-    const n = data.events.length;
-    step = Math.max(0, Math.min(step, n - 1));
-    seek.max = n - 1;
-    seek.value = step;
-    $("counter").textContent = (step + 1) + " / " + n;
-    (mode === "encode" ? renderEncode : renderTrain)(data.events, step);
-    highlight(data.events[step].k);
-    stage.scrollTop = mode === "encode" ? stage.scrollHeight : 0;
-}
-
-function pause() {
-    clearInterval(timer);
-    timer = null;
-    playBtn.textContent = "▶";
-}
-
-function play() {
-    const data = trace();
-    if (!data) return;
-    pause();
-    if (step >= data.events.length - 1) step = 0;
-    playBtn.textContent = "❚❚";
-    render();
-    timer = setInterval(() => {
-        if (step >= trace().events.length - 1) return pause();
-        step++;
-        render();
-    }, +$("speed").value);
-}
-
-const go = to => { pause(); step = to; render(); };
-
 function encodeMessage(autoplay) {
     if (!tk) return;
-    const text = $("message").value.trim();
+    const text = panel.message();
     encoded = text ? JSON.parse(tk.ccall("tk_encode", "string", ["string"], [text])) : null;
-    step = 0;
-    pause();
-    if (autoplay && encoded) play(); else render();
+    panel.set(encoded, autoplay);
 }
 
-function setMode(next) {
-    mode = next;
-    document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.mode === next));
-    $("form").classList.toggle("off", next !== "encode");
-    go(0);
-}
-
-function setLang(next) {
-    lang = next;
-    document.documentElement.lang = next;
-    document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.set === next));
-    try { localStorage.setItem("blog-lang", next); } catch (e) { /* private mode */ }
-    render();
-}
-
-$("form").addEventListener("submit", e => { e.preventDefault(); encodeMessage(true); });
-$("first").onclick = () => go(0);
-$("prev").onclick = () => go(step - 1);
-$("next").onclick = () => go(step + 1);
-playBtn.onclick = () => timer ? pause() : play();
-seek.oninput = () => go(+seek.value);
-$("speed").onchange = () => { if (timer) play(); };
-document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => setMode(b.dataset.mode));
-document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.set));
-
-setLang(lang);
-
-const file = path => fetch(path).then(r => {
-    if (!r.ok) throw new Error(path + " " + r.status);
-    return r.text();
+const panel = AI.lab(root, {
+    formMode: "encode",
+    hint: () => T[AI.lang][failed ? "failed" : tk ? "empty" : "loading"],
+    submit: () => encodeMessage(true),
+    mode: mode => panel.set(mode === "encode" ? encoded : training),
+    render(stage, data, step, mode) {
+        (mode === "encode" ? renderEncode : renderTrain)(stage, data.events, step);
+        stage.scrollTop = mode === "encode" ? stage.scrollHeight : 0;
+    }
 });
 
-Promise.all([
+AI.onShow("tokenization", () => Promise.all([
     createTokenizer({ locateFile: name => "ai/tokenizer/" + name }),
     file("ai/tokenizer/corpus.txt"),
     file("ai/tokenizer/tokenizer.cpp")
 ]).then(([module, corpus, source]) => {
     tk = module;
-    showCode(source);
+    panel.showCode(source);
     training = JSON.parse(tk.ccall("tk_train", "string", ["string", "number"], [corpus, MERGES]));
-    $("go").disabled = false;
-    encodeMessage(false);
+    panel.ready();
+    if (panel.mode === "encode") encodeMessage(false); else panel.set(training);
 }).catch(err => {
     console.error(err);
-    stage.textContent = "";
-    stage.append(el("p", "hint", T[lang].failed));
-});
+    failed = true;
+    panel.render();
+}));
 
 })();
