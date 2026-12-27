@@ -200,3 +200,16 @@ html[lang="en"] [data-lang="tr"]{display:none !important;}
 .knobs button:disabled{opacity:.5;cursor:wait;}
 .chart{display:block;width:100%;max-width:520px;margin-bottom:6px;background:#030917;border:1px solid #24385c;border-radius:10px;}
 .shifts td:first-child,.shifts th:first-child{text-align:left;}
+
+/* chat model (text only) */
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:18px;}
+.compare pre{margin:0;white-space:pre-wrap;font:500 13px/1.7 ui-monospace,Consolas,monospace;color:#cbd5e1;}
+.compare > p{grid-column:1/-1;margin:-6px 0 0;font-size:13px;color:#64748b;}
+.journey,.recap{margin-bottom:18px;}
+.journey ol,.recap ol{list-style:none;margin:0;padding:0;counter-reset:n;}
+.journey li,.recap li{counter-increment:n;display:flex;flex-wrap:wrap;gap:4px 12px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);}
+.journey li::before,.recap li::before{content:counter(n);min-width:1.4em;font:700 14px ui-monospace,Consolas,monospace;color:#22d3ee;}
+.journey li b{color:#fff;}
+.journey li span{flex:1 1 320px;color:#a9b6cc;}
+.recap a{color:#7dd3fc;}
+@media(max-width:700px){.compare{grid-template-columns:1fr;}.journey li span{flex-basis:100%;}}

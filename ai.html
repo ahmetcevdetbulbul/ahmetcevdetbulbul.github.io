@@ -54,10 +54,10 @@
     <li><a href="#transformer"><b>5</b>Transformer</a></li>
     <li><a href="#next-word"><b>6</b><span data-lang="tr">Üretim</span><span data-lang="en">Generation</span></a></li>
     <li><a href="#training"><b>7</b><span data-lang="tr">Eğitim</span><span data-lang="en">Training</span></a></li>
-    <li><b>8</b><span data-lang="tr">Sohbet</span><span data-lang="en">Chat</span></li>
+    <li><a href="#chat"><b>8</b><span data-lang="tr">Sohbet</span><span data-lang="en">Chat</span></a></li>
   </ol>
-  <p class="soon" data-lang="tr">İlk yedi bölüm hazır; diğerleri sırayla eklenecek.</p>
-  <p class="soon" data-lang="en">The first seven parts are ready; the others will be added one by one.</p>
+  <p class="soon" data-lang="tr">Sekiz bölümün hepsi hazır.</p>
+  <p class="soon" data-lang="en">All eight parts are ready.</p>
 </section>
 
 <section id="tokenization" class="part">
@@ -643,6 +643,141 @@
       <li><a href="https://arxiv.org/abs/1412.6980" target="_blank" rel="noopener">Adam: A Method for Stochastic Optimization</a><span>Kingma, Ba · 2014</span></li>
       <li><a href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener">Scaling Laws for Neural Language Models</a><span>Kaplan et al. · OpenAI · 2020</span></li>
       <li><a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Training Compute-Optimal Large Language Models (Chinchilla)</a><span>Hoffmann et al. · DeepMind · 2022</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="chat" class="part" hidden>
+  <p class="eyebrow"><span data-lang="tr">Bölüm 8</span><span data-lang="en">Part 8</span></p>
+  <h2 class="title" data-lang="tr">Sohbet modeli</h2>
+  <h2 class="title" data-lang="en">The chat model</h2>
+
+  <div class="explain" data-lang="tr">
+    <article class="panel">
+      <h3>Metin tamamlayıcı ≠ asistan</h3>
+      <p>Buraya kadar kurduğumuz şey bir <b>ön eğitimli model</b>: verilen metnin devamını yazar. Ona bir soru sorarsan cevap vermek yerine benzer sorular da sıralayabilir, çünkü eğitildiği metinde bu da olası bir devamdır.</p>
+    </article>
+    <article class="panel">
+      <h3>Sohbet de bir metindir</h3>
+      <p>Asistanlar da sonraki tokenı tahmin eder. Fark şu: konuşma, “kim konuşuyor” işaretleri olan tek bir metne dönüştürülür ve model bu biçimde <b>yeniden eğitilir</b>. Cevabın yazılacağı yer boş bırakılır; model oraya kelime kelime yazar.</p>
+    </article>
+    <article class="panel">
+      <h3>Ne öğretiliyor?</h3>
+      <p>Yeni bilgiden çok davranış: soruya cevap vermek, talimata uymak, bilmediğini söylemek, zararlı istekleri geri çevirmek. Bunlar kusursuz işlemez; modeller yine de emin bir dille yanlış şeyler yazabilir.</p>
+    </article>
+  </div>
+
+  <div class="explain" data-lang="en">
+    <article class="panel">
+      <h3>A text completer is not an assistant</h3>
+      <p>What we have built so far is a <b>pre-trained model</b>: it writes the continuation of a text. Ask it a question and it may list similar questions instead of answering, because in the text it learned from that is also a likely continuation.</p>
+    </article>
+    <article class="panel">
+      <h3>A chat is a text too</h3>
+      <p>Assistants also predict the next token. The difference: the conversation is turned into one text with markers for who is speaking, and the model is <b>trained further</b> on that format. The place for the answer is left empty, and the model writes there token by token.</p>
+    </article>
+    <article class="panel">
+      <h3>What is taught?</h3>
+      <p>Behaviour more than new facts: answer the question, follow instructions, say when it does not know, refuse harmful requests. This does not work perfectly; models can still state wrong things with confidence.</p>
+    </article>
+  </div>
+
+  <div class="compare" data-lang="tr">
+    <article class="panel"><h3>Ham model</h3><pre>Soru: Kediler ne yer?
+
+Soru: Köpekler ne yer?
+Soru: Kuşlar ne yer?</pre></article>
+    <article class="panel"><h3>Sohbet modeli</h3><pre>&lt;kullanıcı&gt; Kediler ne yer?
+&lt;asistan&gt; Kediler etçildir. Et ve
+balık içeren dengeli bir kedi
+maması onlar için uygundur.</pre></article>
+    <p>Bu iki kutu durumu anlatmak için elle yazılmış örneklerdir, bir modelin gerçek çıktısı değildir.</p>
+  </div>
+
+  <div class="compare" data-lang="en">
+    <article class="panel"><h3>Raw model</h3><pre>Question: What do cats eat?
+
+Question: What do dogs eat?
+Question: What do birds eat?</pre></article>
+    <article class="panel"><h3>Chat model</h3><pre>&lt;user&gt; What do cats eat?
+&lt;assistant&gt; Cats are carnivores.
+A balanced cat food with meat
+and fish suits them well.</pre></article>
+    <p>These two boxes are hand-written illustrations, not real output of a model.</p>
+  </div>
+
+  <div class="journey panel" data-lang="tr">
+    <h3>Ham modelden asistana: üç adım (InstructGPT)</h3>
+    <ol>
+      <li><b>Örnek cevaplarla eğitim</b><span>İnsanlar iyi cevaplar yazar; model bunlarla ince ayardan geçer (supervised fine-tuning).</span></li>
+      <li><b>Tercihleri öğrenen puanlayıcı</b><span>İnsanlar aynı soruya verilen cevapları iyiden kötüye sıralar. Ayrı bir model (reward model) bu sıralamayı tahmin etmeyi öğrenir.</span></li>
+      <li><b>Pekiştirmeli öğrenme</b><span>Model cevap üretir, puanlayıcı puanlar, ağırlıklar yüksek puanlı cevaplara doğru güncellenir (RLHF).</span></li>
+    </ol>
+  </div>
+
+  <div class="journey panel" data-lang="en">
+    <h3>From raw model to assistant: three steps (InstructGPT)</h3>
+    <ol>
+      <li><b>Training on example answers</b><span>People write good answers and the model is fine-tuned on them (supervised fine-tuning).</span></li>
+      <li><b>A scorer that learns preferences</b><span>People rank several answers to the same question. A separate model (the reward model) learns to predict that ranking.</span></li>
+      <li><b>Reinforcement learning</b><span>The model writes answers, the scorer grades them, and the weights move toward the higher-scoring ones (RLHF).</span></li>
+    </ol>
+  </div>
+
+  <div class="journey panel" data-lang="tr">
+    <h3>İlkelerle eğitim: Constitutional AI (Anthropic)</h3>
+    <ol>
+      <li><b>İlkeler yazılır</b><span>Modelin uyması istenen davranışlar açık cümlelerle yazılır.</span></li>
+      <li><b>Kendini eleştirir</b><span>Model kendi cevabını bu ilkelere göre eleştirip yeniden yazar; düzeltilmiş cevaplarla eğitilir.</span></li>
+      <li><b>Yapay zekâ geri bildirimi</b><span>Cevaplar arasında tercihi, ilkelere bakan bir model yapar ve pekiştirmeli öğrenme bu tercihlerle yürür. Zararlılık konusunda insan etiketine ihtiyaç büyük ölçüde azalır.</span></li>
+    </ol>
+  </div>
+
+  <div class="journey panel" data-lang="en">
+    <h3>Training with principles: Constitutional AI (Anthropic)</h3>
+    <ol>
+      <li><b>Write down principles</b><span>The behaviour wanted from the model is written in plain sentences.</span></li>
+      <li><b>Self-critique</b><span>The model criticises and rewrites its own answer according to the principles, and is trained on the revised answers.</span></li>
+      <li><b>Feedback from AI</b><span>A model that consults the principles chooses between answers, and reinforcement learning uses those choices. Far fewer human labels are needed for harmlessness.</span></li>
+    </ol>
+  </div>
+
+  <div class="recap panel" data-lang="tr">
+    <h3>Baştan sona yolculuk</h3>
+    <ol>
+      <li><a href="#tokenization">Metin parçalara ayrılır</a></li>
+      <li><a href="#embedding">Her parça bir vektöre dönüşür</a></li>
+      <li><a href="#position">Sıra bilgisi eklenir</a></li>
+      <li><a href="#attention">Tokenlar birbirine bakar</a></li>
+      <li><a href="#transformer">Bloklar üst üste dizilir</a></li>
+      <li><a href="#next-word">Sonraki token seçilir</a></li>
+      <li><a href="#training">Ağırlıklar hatalardan öğrenilir</a></li>
+      <li><a href="#chat">Model asistana dönüştürülür</a></li>
+    </ol>
+  </div>
+
+  <div class="recap panel" data-lang="en">
+    <h3>The whole journey</h3>
+    <ol>
+      <li><a href="#tokenization">Text is cut into pieces</a></li>
+      <li><a href="#embedding">Each piece becomes a vector</a></li>
+      <li><a href="#position">Word order is added</a></li>
+      <li><a href="#attention">Tokens look at each other</a></li>
+      <li><a href="#transformer">Blocks are stacked</a></li>
+      <li><a href="#next-word">The next token is picked</a></li>
+      <li><a href="#training">Weights are learned from mistakes</a></li>
+      <li><a href="#chat">The model is turned into an assistant</a></li>
+    </ol>
+  </div>
+
+  <div class="papers panel">
+    <h3><span data-lang="tr">Orijinal makaleler</span><span data-lang="en">Original papers</span></h3>
+    <ul>
+      <li><a href="https://arxiv.org/abs/1706.03741" target="_blank" rel="noopener">Deep Reinforcement Learning from Human Preferences</a><span>Christiano et al. · OpenAI, DeepMind · 2017</span></li>
+      <li><a href="https://arxiv.org/abs/2109.01652" target="_blank" rel="noopener">Finetuned Language Models Are Zero-Shot Learners (FLAN)</a><span>Wei et al. · Google · 2021</span></li>
+      <li><a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">Training language models to follow instructions with human feedback (InstructGPT)</a><span>Ouyang et al. · OpenAI · 2022</span></li>
+      <li><a href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener">Constitutional AI: Harmlessness from AI Feedback</a><span>Bai et al. · Anthropic · 2022</span></li>
+      <li><a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">Direct Preference Optimization</a><span>Rafailov et al. · Stanford · 2023</span></li>
     </ul>
   </div>
 </section>
