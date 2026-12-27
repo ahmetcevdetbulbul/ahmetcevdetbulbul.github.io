@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coding Interview Practice | Ahmet Cevdet Bülbül</title>
+<meta name="description" content="Algorithm interview problems you can solve in C++, C# or Python and check against test cases. Bilingual: Turkish and English.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/ai.css">
+<link rel="stylesheet" href="css/coding.css">
+</head>
+<body>
+
+<canvas id="network"></canvas>
+<div id="cursorGlow"></div>
+
+<header>
+<nav>
+<div class="logo">A.</div>
+<ul>
+<li><a href="index.html#about">About</a></li>
+<li><a href="index.html#skills">Skills</a></li>
+<li><a href="index.html#projects">Projects</a></li>
+<li><a href="my-games.html">My Games</a></li>
+<li><a href="ai.html"><span class="nav-long">Artificial Intelligence</span><span class="nav-short">AI</span></a></li>
+<li><a href="coding.html" aria-current="page">Coding</a></li>
+<li><a href="blog/">Blog</a></li>
+<li><a href="index.html#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<main class="ai">
+<section class="ai-hero">
+  <div class="lang"><button type="button" data-set="tr">TR</button><button type="button" data-set="en">EN</button></div>
+  <p class="eyebrow" lang="en">Coding Practice</p>
+  <h1 data-lang="tr">Mülakat <span>problemleri</span></h1>
+  <h1 data-lang="en">Interview <span>problems</span></h1>
+  <p class="lead" data-lang="tr">Büyük teknoloji ve uzay şirketlerinin yazılım mülakatlarında görülen türden algoritma soruları. C++, C# ya da Python ile çöz, testlerden geçir, tikini al. İpucu yok.</p>
+  <p class="lead" data-lang="en">Algorithm questions of the kind asked in software interviews at large tech and space companies. Solve them in C++, C# or Python, run the tests, collect the tick. No hints.</p>
+  <p class="soon" data-lang="tr">Soru metinleri özgündür; herhangi bir şirketin gerçek sorusu olduğu iddia edilmez.</p>
+  <p class="soon" data-lang="en">The problem texts are original; none is claimed to be a real question of any company.</p>
+  <div class="progress"><div><i id="bar"></i></div><b id="score"></b></div>
+</section>
+
+<section id="listView">
+  <div class="filters">
+    <input id="search" type="search" aria-label="Search">
+    <select id="level" aria-label="Level"></select>
+    <select id="topic" aria-label="Topic"></select>
+    <select id="state" aria-label="State"></select>
+  </div>
+  <div class="panel list" id="list"></div>
+</section>
+
+<section id="problemView" hidden>
+  <div class="crumbs"><a href="#" id="back"></a><span><a id="prev"></a><a id="next"></a></span></div>
+  <div class="solver">
+    <article class="panel statement" id="statement"></article>
+    <div class="panel work">
+      <div class="bar">
+        <select id="language" aria-label="Language">
+          <option value="cpp">C++20</option>
+          <option value="csharp">C# (.NET 9)</option>
+          <option value="python">Python 3.12</option>
+        </select>
+        <button type="button" id="reset"></button>
+        <button type="button" id="mark"></button>
+      </div>
+      <textarea id="code" spellcheck="false" aria-label="Code"></textarea>
+      <label for="stdin" id="stdinLabel"></label>
+      <textarea id="stdin" spellcheck="false"></textarea>
+      <div class="bar">
+        <button type="button" id="run"></button>
+        <button type="button" id="submit"></button>
+      </div>
+      <div id="result" aria-live="polite"></div>
+      <p class="soon" data-lang="tr">Kodun derlenip çalıştırılmak üzere <a href="https://godbolt.org" target="_blank" rel="noopener">Compiler Explorer (godbolt.org)</a> servisine gönderilir. Kodun ve tiklerin yalnızca bu tarayıcıda saklanır.</p>
+      <p class="soon" data-lang="en">To be compiled and run, your code is sent to <a href="https://godbolt.org" target="_blank" rel="noopener">Compiler Explorer (godbolt.org)</a>. Your code and ticks are stored only in this browser.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 Ahmet Cevdet Bülbül</footer>
+
+<script src="js/neural-network.js"></script>
+<script src="js/cursor.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/clike/clike.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="js/coding.js"></script>
+</body>
+</html>

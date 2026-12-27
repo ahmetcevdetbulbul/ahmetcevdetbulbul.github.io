@@ -1,0 +1,63 @@
+/* Coding practice page. Builds on style.css and ai.css. */
+.ai section#listView,.ai section#problemView{padding-top:10px;}
+.progress{display:flex;align-items:center;gap:14px;margin-top:22px;max-width:520px;}
+.progress div{flex:1;height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#22d3ee,#4ade80);transition:width .4s;}
+.progress b{font:700 14px ui-monospace,Consolas,monospace;color:#4ade80;}
+
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:14px;}
+.filters > *,.work select,.work button{min-width:0;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#050c1c;color:#e2e8f0;font:600 14px "Inter",sans-serif;}
+.work button{cursor:pointer;background:rgba(255,255,255,.05);}
+.work button:disabled{opacity:.5;cursor:wait;}
+.work #run{background:#0891b2;border-color:transparent;color:#fff;}
+.work #submit{background:#16a34a;border-color:transparent;color:#fff;}
+.work #mark.done{border-color:#4ade80;color:#4ade80;}
+
+.list{padding:6px 10px;}
+.row{display:grid;grid-template-columns:28px 40px minmax(0,1fr) 190px 70px;align-items:center;gap:8px;padding:12px 8px;border-bottom:1px solid rgba(255,255,255,.07);color:#dbe4f3;text-decoration:none;font-size:14.5px;}
+.row:last-child{border-bottom:0;}
+.row:hover{background:rgba(255,255,255,.04);}
+.row .tick{width:20px;height:20px;display:grid;place-items:center;border-radius:6px;border:1px solid rgba(255,255,255,.2);font-size:13px;color:#04101f;}
+.row .tick.done{background:#4ade80;border-color:#4ade80;}
+.row .no{color:#64748b;font:500 12px ui-monospace,Consolas,monospace;}
+.row .topic{color:#64748b;font-size:13px;}
+.tag{font-size:12px;font-weight:700;text-align:right;}
+.tag.M{color:#fbbf24;}
+.tag.H{color:#f87171;}
+.empty{padding:20px;color:#64748b;}
+
+.crumbs{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px;font-size:14px;}
+.crumbs a{color:#7dd3fc;text-decoration:none;cursor:pointer;margin-right:16px;}
+
+.solver{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;align-items:start;}
+.statement{padding:22px;}
+.statement h2{font-size:22px;margin:6px 0 14px;}
+.statement h3{margin:18px 0 8px;color:#64748b;font-size:11px;letter-spacing:.2em;text-transform:uppercase;}
+.statement p{color:#c3cee0;font-size:14.5px;line-height:1.7;}
+.statement pre,#result pre{margin:0;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#030917;color:#e2e8f0;font:13px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto;}
+.example{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px;}
+.example small{display:block;margin-bottom:4px;color:#64748b;}
+
+.work{padding:16px;color-scheme:dark;}
+.work .bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;}
+.work .bar #language{margin-right:auto;}
+.work textarea{display:block;width:100%;resize:vertical;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:#030917;color:#e2e8f0;font:13.5px/1.55 ui-monospace,Consolas,monospace;tab-size:4;}
+.work #code{min-height:420px;}
+.work #stdin{min-height:80px;margin-bottom:10px;}
+.work label{display:block;margin:12px 0 6px;color:#64748b;font-size:12px;font-weight:600;}
+.work .CodeMirror{height:440px;border-radius:10px;border:1px solid rgba(255,255,255,.12);font:13.5px/1.55 ui-monospace,Consolas,monospace;}
+.work .soon a{color:#7dd3fc;}
+.verdict{margin:8px 0;font-weight:800;font-size:17px;}
+.verdict.ok{color:#4ade80;}
+.verdict.no{color:#f87171;}
+.case{margin:6px 0;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.04);font-size:13.5px;}
+.case summary{cursor:pointer;}
+.case h4{margin:8px 0 4px;color:#64748b;font-size:11px;}
+
+@media(max-width:900px){
+.solver{grid-template-columns:minmax(0,1fr);}
+.filters{grid-template-columns:1fr 1fr;}
+.row{grid-template-columns:24px 30px minmax(0,1fr) 44px;}
+.row .topic{display:none;}
+.work .CodeMirror{height:360px;}
+}
