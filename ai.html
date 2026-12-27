@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artificial Intelligence — Build an LLM from scratch | Ahmet Cevdet Bülbül</title>
+<meta name="description" content="An interactive, bilingual walk through a small language model: watch your own message being tokenized while the real C++ code runs beside it.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/ai.css">
+</head>
+<body>
+
+<canvas id="network"></canvas>
+<div id="cursorGlow"></div>
+
+<header>
+<nav>
+<div class="logo">A.</div>
+<ul>
+<li><a href="index.html#about">About</a></li>
+<li><a href="index.html#skills">Skills</a></li>
+<li><a href="index.html#projects">Projects</a></li>
+<li><a href="my-games.html">My Games</a></li>
+<li><a href="ai.html" aria-current="page"><span class="nav-long">Artificial Intelligence</span><span class="nav-short">AI</span></a></li>
+<li><a href="blog/">Blog</a></li>
+<li><a href="index.html#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<main class="ai">
+
+<section class="ai-hero">
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-set="tr">TR</button>
+    <button type="button" data-set="en">EN</button>
+  </div>
+  <p class="eyebrow" lang="en">Artificial Intelligence</p>
+  <h1 data-lang="tr">Sıfırdan bir <span>dil modeli</span></h1>
+  <h1 data-lang="en">A <span>language model</span> from scratch</h1>
+  <p class="lead" data-lang="tr">Bir mesaj yazdığında modelin içinde ne olur? Her aşamayı kendi cümlenle, adım adım izle: solda verinin dönüşümü, sağda onu yapan gerçek C++ kodu.</p>
+  <p class="lead" data-lang="en">What happens inside a model when you type a message? Follow every stage with your own sentence: the data on the left, the real C++ code doing it on the right.</p>
+
+  <ol class="roadmap">
+    <li class="on"><b>1</b>Tokenization</li>
+    <li><b>2</b>Embedding</li>
+    <li><b>3</b><span data-lang="tr">Konum</span><span data-lang="en">Position</span></li>
+    <li><b>4</b>Self-attention</li>
+    <li><b>5</b>Transformer</li>
+    <li><b>6</b><span data-lang="tr">Üretim</span><span data-lang="en">Generation</span></li>
+    <li><b>7</b><span data-lang="tr">Eğitim</span><span data-lang="en">Training</span></li>
+    <li><b>8</b><span data-lang="tr">Sohbet</span><span data-lang="en">Chat</span></li>
+  </ol>
+  <p class="soon" data-lang="tr">Şu an 1. bölüm hazır; diğerleri sırayla eklenecek.</p>
+  <p class="soon" data-lang="en">Part 1 is ready; the others will be added one by one.</p>
+</section>
+
+<section id="tokenization">
+  <p class="eyebrow"><span data-lang="tr">Bölüm 1</span><span data-lang="en">Part 1</span></p>
+  <h2 class="title">Tokenization</h2>
+
+  <div class="explain" data-lang="tr">
+    <article class="panel">
+      <h3>Model harf görmez, sayı görür</h3>
+      <p>Bir dil modeli metni doğrudan okuyamaz. Metin önce <b>token</b> denen parçalara bölünür, her parçaya sözlükte bir numara verilir. Modele giren şey bu numara dizisidir.</p>
+    </article>
+    <article class="panel">
+      <h3>Neden kelime ya da harf değil?</h3>
+      <p>Her kelimeye bir numara verseydik sözlük devasa olur, yeni bir kelime tanınmazdı. Tek tek harf kullansaydık diziler çok uzardı. <b>BPE</b> ikisinin ortasını bulur: sık geçen parçalar tek token olur, nadir kelimeler küçük parçalardan kurulur.</p>
+    </article>
+    <article class="panel">
+      <h3>BPE iki aşamadır</h3>
+      <p><b>Öğrenme:</b> eğitim metninde yan yana en sık görülen iki sembol birleştirilir ve bu yüzlerce kez tekrarlanır. <b>Kodlama:</b> yeni bir mesaj, öğrenilen birleştirmeler aynı sırayla uygulanarak parçalanır. <code>▁</code> işareti bir kelimenin başladığı yeri gösterir.</p>
+    </article>
+  </div>
+
+  <div class="explain" data-lang="en">
+    <article class="panel">
+      <h3>A model sees numbers, not letters</h3>
+      <p>A language model cannot read text directly. The text is first cut into pieces called <b>tokens</b>, and each piece gets a number from a vocabulary. That list of numbers is what goes into the model.</p>
+    </article>
+    <article class="panel">
+      <h3>Why not words or letters?</h3>
+      <p>One number per word would need an enormous vocabulary and could not handle new words. Single letters would make sequences very long. <b>BPE</b> sits in between: frequent pieces become one token, rare words are built from smaller ones.</p>
+    </article>
+    <article class="panel">
+      <h3>BPE has two phases</h3>
+      <p><b>Learning:</b> the two symbols that appear next to each other most often in the training text are merged, hundreds of times over. <b>Encoding:</b> a new message is split by applying those merges in the same order. The <code>▁</code> sign marks where a word starts.</p>
+    </article>
+  </div>
+
+  <div class="lab panel">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-mode="encode" class="on"><span data-lang="tr">Mesajını kodla</span><span data-lang="en">Encode your message</span></button>
+      <button type="button" role="tab" data-mode="train"><span data-lang="tr">Birleştirmeler nasıl öğrenildi?</span><span data-lang="en">How were the merges learned?</span></button>
+    </div>
+
+    <form id="form">
+      <input id="message" type="text" maxlength="120" autocomplete="off" value="Merhaba, yapay zeka öğreniyorum!">
+      <button type="submit" id="go" disabled><span data-lang="tr">Tokenize et</span><span data-lang="en">Tokenize</span></button>
+    </form>
+
+    <div class="split">
+      <div class="pane">
+        <header><span data-lang="tr">Senin verin</span><span data-lang="en">Your data</span><em id="counter"></em></header>
+        <div id="stage" aria-live="polite"><p class="hint">…</p></div>
+      </div>
+      <div class="pane code-pane">
+        <header><span>tokenizer.cpp</span><em>C++ → WebAssembly</em></header>
+        <pre id="code"></pre>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="first" aria-label="Start">⏮</button>
+      <button type="button" id="prev" aria-label="Previous step">◀</button>
+      <button type="button" id="play" aria-label="Play or pause">▶</button>
+      <button type="button" id="next" aria-label="Next step">▶▶</button>
+      <input type="range" id="seek" min="0" max="0" value="0" aria-label="Step">
+      <select id="speed" aria-label="Speed">
+        <option value="1600">0.5×</option>
+        <option value="800" selected>1×</option>
+        <option value="350">2×</option>
+        <option value="120">6×</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="papers panel">
+    <h3><span data-lang="tr">Orijinal makaleler</span><span data-lang="en">Original papers</span></h3>
+    <ul>
+      <li><a href="https://arxiv.org/abs/1508.07909" target="_blank" rel="noopener">Neural Machine Translation of Rare Words with Subword Units</a><span>Sennrich, Haddow, Birch · 2016 · BPE</span></li>
+      <li><a href="https://arxiv.org/abs/1808.06226" target="_blank" rel="noopener">SentencePiece: A simple and language independent subword tokenizer</a><span>Kudo, Richardson · Google · 2018</span></li>
+      <li><a href="https://arxiv.org/abs/1609.08144" target="_blank" rel="noopener">Google’s Neural Machine Translation System</a><span>Wu et al. · Google · 2016 · WordPiece</span></li>
+      <li><a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf" target="_blank" rel="noopener">Language Models are Unsupervised Multitask Learners (GPT-2)</a><span>Radford et al. · OpenAI · 2019 · byte-level BPE</span></li>
+      <li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a><span>Vaswani et al. · Google · 2017 · Transformer</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>© 2026 Ahmet Cevdet Bülbül</footer>
+
+<script src="js/neural-network.js"></script>
+<script src="js/cursor.js"></script>
+<script src="ai/tokenizer/tokenizer.js"></script>
+<script src="js/ai.js"></script>
+</body>
+</html>

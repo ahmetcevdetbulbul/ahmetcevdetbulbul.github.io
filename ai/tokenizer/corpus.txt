@@ -1,0 +1,90 @@
+Merhaba, nasılsın? İyiyim, teşekkür ederim. Sen nasılsın?
+Bugün hava çok güzel. Güneş parlıyor ve kuşlar ötüyor.
+Yarın okula gideceğim. Okulda yeni bir ders başlayacak.
+Kitap okumayı seviyorum. Kitaplar bana yeni dünyalar açıyor.
+Bilgisayar bilimi okuyorum ve yapay zeka üzerine çalışıyorum.
+Yapay zeka, bilgisayarların öğrenmesini sağlayan yöntemlerden oluşur.
+Bir dil modeli, bir sonraki kelimeyi tahmin etmeyi öğrenir.
+Model eğitilirken çok sayıda cümle okur ve hatalarından ders çıkarır.
+Her kelime önce küçük parçalara ayrılır. Bu parçalara token denir.
+Token numaraları daha sonra sayılardan oluşan vektörlere dönüştürülür.
+Sinir ağları beyindeki nöronlardan esinlenmiştir.
+Nöronlar birbirine bağlanır ve sinyaller bu bağlantılardan geçer.
+Öğrenme sırasında bağlantıların gücü yavaş yavaş değişir.
+Annem mutfakta yemek yapıyor. Babam bahçede çiçekleri suluyor.
+Kardeşim odasında oyun oynuyor. Akşam hep birlikte yemek yiyeceğiz.
+Sabah erken kalktım ve uzun bir yürüyüş yaptım.
+Deniz kenarında oturup dalgaların sesini dinledik.
+Arkadaşlarımla sinemaya gittik ve güzel bir film izledik.
+Oyun geliştirmek hem eğlenceli hem de öğretici bir iştir.
+Satranç oynarken her hamleyi dikkatlice düşünmek gerekir.
+Bilgisayar, kuralları bilirse milyonlarca hamleyi hesaplayabilir.
+İstanbul büyük ve kalabalık bir şehirdir. Ankara Türkiye'nin başkentidir.
+Kışın kar yağar, ilkbaharda çiçekler açar, yazın hava ısınır.
+Sonbaharda yapraklar sararır ve yavaşça yere düşer.
+Küçük kedi pencerenin önünde uyuyordu. Köpek bahçede koşuyordu.
+Öğretmen tahtaya bir soru yazdı ve öğrencilerden cevap istedi.
+Doğru cevabı bulmak için önce soruyu iyi anlamak gerekir.
+Mühendisler sorunları küçük parçalara bölerek çözer.
+Yazılım geliştirirken testler yazmak hataları erken yakalar.
+Bu program yazdığınız mesajı adım adım işler.
+Lütfen bir cümle yazın ve neler olduğunu izleyin.
+Teşekkürler, görüşmek üzere. Kendine iyi bak.
+Sevgi, sabır ve çalışma ile her şey öğrenilebilir.
+Gökyüzündeki yıldızlar geceleri parlak görünür.
+Uzay araştırmaları insanlığın merakından doğmuştur.
+Uydular dünyanın çevresinde döner ve bilgi gönderir.
+Radyo dalgaları havada ışık hızıyla yayılır.
+Filtreler istenen frekansları geçirir, diğerlerini zayıflatır.
+Matematik, bilimin ortak dilidir. Sayılar her yerde karşımıza çıkar.
+Bir vektör, yan yana duran sayılardan oluşan bir listedir.
+Dikkat mekanizması, cümledeki kelimelerin birbiriyle ilişkisini hesaplar.
+Ne yapıyorsun? Şu anda ders çalışıyorum. Birazdan dışarı çıkacağım.
+Bana yardım eder misin? Elbette, hemen geliyorum.
+Adın ne? Benim adım bir model. Sorularını cevaplamaya çalışırım.
+
+Hello, how are you? I am fine, thank you. How about you?
+The weather is very nice today. The sun is shining and the birds are singing.
+Tomorrow I will go to school. A new class will start there.
+I love reading books. Books open new worlds to me.
+I study computer science and I work on artificial intelligence.
+Artificial intelligence is a set of methods that let computers learn.
+A language model learns to predict the next word.
+While it is trained, the model reads many sentences and learns from its mistakes.
+Every word is first split into smaller pieces. These pieces are called tokens.
+The token numbers are then turned into vectors made of numbers.
+Neural networks were inspired by the neurons in the brain.
+Neurons connect to each other and signals travel through these connections.
+During learning, the strength of the connections changes slowly.
+My mother is cooking in the kitchen. My father is watering the flowers in the garden.
+My brother is playing a game in his room. We will have dinner together tonight.
+I woke up early in the morning and took a long walk.
+We sat by the sea and listened to the sound of the waves.
+I went to the cinema with my friends and we watched a good movie.
+Making games is both fun and a good way to learn.
+When you play chess you have to think carefully about every move.
+If a computer knows the rules, it can search millions of moves.
+London is a big and busy city. Ankara is the capital of Turkey.
+It snows in winter, flowers bloom in spring and the air gets warm in summer.
+In autumn the leaves turn yellow and slowly fall to the ground.
+The little cat was sleeping by the window. The dog was running in the garden.
+The teacher wrote a question on the board and asked the students for an answer.
+To find the right answer you must first understand the question well.
+Engineers solve problems by breaking them into smaller parts.
+Writing tests while building software catches mistakes early.
+This program processes the message you write step by step.
+Please type a sentence and watch what happens.
+Thanks, see you soon. Take care of yourself.
+With love, patience and work, everything can be learned.
+The stars in the sky look bright at night.
+Space research was born from the curiosity of humanity.
+Satellites travel around the world and send information.
+Radio waves move through the air at the speed of light.
+Filters let the wanted frequencies pass and weaken the others.
+Mathematics is the common language of science. Numbers appear everywhere.
+A vector is a list of numbers standing side by side.
+The attention mechanism computes how the words in a sentence relate to each other.
+What are you doing? I am studying right now. I will go out soon.
+Can you help me? Of course, I am coming right away.
+What is your name? I am a model. I try to answer your questions.
+The model is learning. The learning never stops. We keep reading and training.
