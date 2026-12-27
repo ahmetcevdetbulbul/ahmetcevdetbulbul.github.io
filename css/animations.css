@@ -191,28 +191,6 @@ animation:glow 3s infinite;
 }
 
 /* ==========================
- CARD HOVER
-========================== */
-
-.card{
-
-transition:
-
-transform .35s,
-
-box-shadow .35s,
-
-background .35s;
-
-}
-
-.card:hover{
-
-background:rgba(255,255,255,.08);
-
-}
-
-/* ==========================
  PROJECT
 ========================== */
 

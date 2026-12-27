@@ -111,70 +111,112 @@ Contact
 
 <main>
 
-<section id="about" class="glass fade">
+<section id="about" class="fade">
 
-<h2>About Me</h2>
+<p class="eyebrow">Researcher · AI Engineer · Engineer</p>
+<h2 class="title">About Me</h2>
 
-<p>
+<div class="about-grid">
 
-Computer scientist who builds and researches artificial intelligence — most often
+<div class="about-story panel spot">
+
+<p class="lede">
+Computer scientist who <em>builds and researches artificial intelligence</em> — most often
 through games, where a rule set and a win condition make it easy to see whether an
-idea actually works. I wrote a chess engine with a from-scratch minimax/alpha-beta
-search and a trained evaluation model, and I've shipped two procedurally-generated
-Android puzzle games with their own solvability and difficulty-scaling algorithms.
-
+idea actually works.
 </p>
 
 <p>
+I wrote a chess engine with a <strong>from-scratch minimax/alpha-beta search</strong> and a
+<strong>trained evaluation model</strong>, and I've shipped two procedurally-generated
+Android puzzle games with their own solvability and difficulty-scaling algorithms.
+</p>
 
-That same interest extends into research: I run independent studies applying machine
+<p>
+That same interest extends into research: I run <strong>independent studies</strong> applying machine
 learning and neural network architectures to real, messy datasets — measuring what
-actually holds up under rigorous, subject-independent statistical testing rather than
-just reporting whatever result looks best. Python is my primary tool across all of it,
+actually holds up under <strong>rigorous, subject-independent statistical testing</strong> rather than
+just reporting whatever result looks best. <strong>Python</strong> is my primary tool across all of it,
 from search algorithms and spiking neural networks to computer vision and data
 pipelines.
-
 </p>
+
+</div>
+
+<div class="pillars">
+
+<article class="pillar panel spot">
+<span class="pillar-no">01</span>
+<h3>Research</h3>
+<p>Neural and spiking models on real biosignal and sensor data, judged by subject-independent tests.</p>
+<a href="blog/">Read the write-ups →</a>
+</article>
+
+<article class="pillar panel spot">
+<span class="pillar-no">02</span>
+<h3>AI Engineering</h3>
+<p>Search, learning and vision turned into working systems: a chess engine, a PPO agent, real-time OCR.</p>
+<a href="#projects">See the projects →</a>
+</article>
+
+<article class="pillar panel spot">
+<span class="pillar-no">03</span>
+<h3>Engineering</h3>
+<p>From embedded telemetry and ground-station software to RF design tools and shipped Android games.</p>
+<a href="my-games.html">Explore the games →</a>
+</article>
+
+</div>
+
+</div>
+
+<ul class="facts">
+<li><b>3</b><span>Android games on Google Play</span></li>
+<li><b>5th</b><span>in the world, CanSat 2023 (team)</span></li>
+<li><b>6</b><span>in-depth technical write-ups</span></li>
+</ul>
 
 </section>
 
 <section id="skills" class="fade">
 
-<h2>Skills</h2>
+<p class="eyebrow">Toolbox</p>
+<h2 class="title">Skills</h2>
 
-<div class="cards">
+<div class="skill-grid">
 
-<div class="card">Python</div>
+<article class="skill-group skill-ai panel spot">
+<h3><i></i>AI &amp; Research</h3>
+<h4>Focus</h4>
+<ul class="chips chips-hot">
+<li>Machine Learning</li><li>Neural Networks</li><li>Spiking Neural Networks</li><li>Reinforcement Learning</li><li>Computer Vision</li><li>Signal Processing</li><li>Search Algorithms</li>
+</ul>
+<h4>Tools</h4>
+<ul class="chips">
+<li>Python</li><li>NumPy</li><li>Pandas</li><li>SciPy</li><li>scikit-learn</li><li>MATLAB</li>
+</ul>
+</article>
 
-<div class="card">C++</div>
+<article class="skill-group panel spot">
+<h3><i></i>Software Engineering</h3>
+<ul class="chips">
+<li>C++</li><li>C#</li><li>Java</li><li>ASP.NET Core</li><li>SQL</li><li>Git</li>
+</ul>
+</article>
 
-<div class="card">C#</div>
+<article class="skill-group panel spot">
+<h3><i></i>Hardware &amp; RF</h3>
+<ul class="chips">
+<li>CST</li><li>Altium</li><li>Xpedition</li>
+</ul>
+</article>
 
-<div class="card">Java</div>
-
-<div class="card">ASP.NET Core</div>
-
-<div class="card">NumPy</div>
-
-<div class="card">Pandas</div>
-
-<div class="card">SciPy</div>
-
-<div class="card">scikit-learn</div>
-
-<div class="card">MATLAB</div>
-
-<div class="card">SQL</div>
-
-<div class="card">Git</div>
-
-<div class="card">CST</div>
-
-<div class="card">Altium</div>
-
-<div class="card">Xpedition</div>
-
-<div class="card">Unity</div>
+<article class="skill-group panel spot">
+<h3><i></i>Game Development</h3>
+<ul class="chips">
+<li>Unity</li><li>Kotlin</li><li>Jetpack Compose</li>
+</ul>
+</article>
 
 </div>
 
@@ -514,8 +556,6 @@ Unity-based 3D application.
 
 </footer>
 
-<script src="js/electric.js"></script>
-
 <script src="js/neural-network.js"></script>
 
 <script src="js/cursor.js"></script>
@@ -523,6 +563,8 @@ Unity-based 3D application.
 <script src="js/scroll.js"></script>
 
 <script src="js/app.js"></script>
+
+<script src="js/spotlight.js"></script>
 
 </body>
 
