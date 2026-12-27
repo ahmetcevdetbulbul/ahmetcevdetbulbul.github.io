@@ -177,3 +177,20 @@ html[lang="en"] [data-lang="tr"]{display:none !important;}
 .models button{padding:7px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#dbe4f3;font:600 13px "Inter",sans-serif;cursor:pointer;}
 .models button.on{border-color:#22d3ee;background:rgba(34,211,238,.15);}
 .total{margin:16px 0 4px;font:800 32px "Inter",sans-serif;color:#67e8f9;}
+
+/* next word */
+.knobs{display:flex;flex-wrap:wrap;gap:10px 24px;margin:-4px 0 14px;font:600 13px "Inter",sans-serif;color:#94a3b8;}
+.knobs label{display:flex;align-items:center;gap:8px;}
+.knobs output{min-width:2.4em;color:#67e8f9;}
+.knobs input{accent-color:#22d3ee;}
+.knobs select{padding:5px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:#050c1c;color:#fff;}
+.written{margin-bottom:14px;padding:12px 14px;border-radius:10px;border:1px solid rgba(103,232,249,.25);background:#050c1c;font:600 16px/1.6 "Inter",sans-serif;color:#fff;}
+.written b{color:#4ade80;}
+.choice{display:grid;grid-template-columns:96px 1fr 58px;align-items:center;gap:8px;margin-bottom:6px;font:500 12.5px ui-monospace,Consolas,monospace;color:#cbd5e1;}
+.choice span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;}
+.choice i{display:block;height:12px;border-radius:4px;background:linear-gradient(90deg,#22d3ee,#a78bfa);}
+.choice small{color:#94a3b8;font-size:12px;}
+.choice.out{opacity:.3;}
+.choice.won{color:#4ade80;font-weight:700;}
+.choice.won i{background:#4ade80;}
+.sample{margin:0 0 6px;padding:9px 12px;border-radius:9px;background:rgba(255,255,255,.04);font:500 14px "Inter",sans-serif;color:#e2e8f0;}

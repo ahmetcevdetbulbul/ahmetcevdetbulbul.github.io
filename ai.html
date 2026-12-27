@@ -52,12 +52,12 @@
     <li><a href="#position"><b>3</b><span data-lang="tr">Konum</span><span data-lang="en">Position</span></a></li>
     <li><a href="#attention"><b>4</b>Self-attention</a></li>
     <li><a href="#transformer"><b>5</b>Transformer</a></li>
-    <li><b>6</b><span data-lang="tr">Üretim</span><span data-lang="en">Generation</span></li>
+    <li><a href="#next-word"><b>6</b><span data-lang="tr">Üretim</span><span data-lang="en">Generation</span></a></li>
     <li><b>7</b><span data-lang="tr">Eğitim</span><span data-lang="en">Training</span></li>
     <li><b>8</b><span data-lang="tr">Sohbet</span><span data-lang="en">Chat</span></li>
   </ol>
-  <p class="soon" data-lang="tr">İlk beş bölüm hazır; diğerleri sırayla eklenecek.</p>
-  <p class="soon" data-lang="en">The first five parts are ready; the others will be added one by one.</p>
+  <p class="soon" data-lang="tr">İlk altı bölüm hazır; diğerleri sırayla eklenecek.</p>
+  <p class="soon" data-lang="en">The first six parts are ready; the others will be added one by one.</p>
 </section>
 
 <section id="tokenization" class="part">
@@ -472,6 +472,93 @@
   </div>
 </section>
 
+<section id="next-word" class="part" hidden>
+  <p class="eyebrow"><span data-lang="tr">Bölüm 6</span><span data-lang="en">Part 6</span></p>
+  <h2 class="title" data-lang="tr">Sonraki kelime</h2>
+  <h2 class="title" data-lang="en">The next word</h2>
+
+  <div class="explain" data-lang="tr">
+    <article class="panel">
+      <h3>Model tek bir şey yapar</h3>
+      <p>Verilen tokenlara bakıp sözlükteki <b>her token için bir puan</b> (logit) üretir. Softmax puanları olasılığa çevirir. Bir token seçilir, cümlenin sonuna eklenir ve her şey baştan hesaplanır. Sohbet robotlarının uzun cevapları da böyle, parça parça yazılır.</p>
+    </article>
+    <article class="panel">
+      <h3>Zar atmanın ayarı</h3>
+      <p><b>Temperature</b> düşükse model neredeyse hep en olası tokenı seçer; yüksekse seçim dağılır, yaratıcılık da saçmalama da artar. <b>Top-k</b> yalnızca en olası k tokenı bırakır, kalanını siler.</p>
+    </article>
+    <article class="panel">
+      <h3>Bu model ne biliyor?</h3>
+      <p>2 blok, 141 bin parametre. Ekran kartımda, hayvanlar, yiyecekler ve araçlar hakkında 60.000 kısa Türkçe ve İngilizce kalıp cümleyle eğitildi. <b>Başka hiçbir şey bilmiyor</b>; bilmediği bir şey yazarsan yine bu cümlelere benzer bir devam uydurur.</p>
+    </article>
+  </div>
+
+  <div class="explain" data-lang="en">
+    <article class="panel">
+      <h3>The model does only one thing</h3>
+      <p>It looks at the tokens so far and gives <b>a score (logit) to every token</b> in the vocabulary. Softmax turns the scores into probabilities. One token is picked, appended, and everything is computed again. The long answers of chatbots are written the same way, piece by piece.</p>
+    </article>
+    <article class="panel">
+      <h3>Tuning the dice</h3>
+      <p>With a low <b>temperature</b> the model almost always takes the most likely token; with a high one the choice spreads out, bringing more variety and more nonsense. <b>Top-k</b> keeps only the k most likely tokens and drops the rest.</p>
+    </article>
+    <article class="panel">
+      <h3>What does this model know?</h3>
+      <p>2 blocks, 141 thousand parameters. It was trained on my graphics card with 60,000 short template sentences in Turkish and English about animals, food and vehicles. <b>It knows nothing else</b>; type something unfamiliar and it still continues in the style of those sentences.</p>
+    </article>
+  </div>
+
+  <div class="lab panel">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-mode="steps" class="on"><span data-lang="tr">Kelime kelime üret</span><span data-lang="en">Generate token by token</span></button>
+      <button type="button" role="tab" data-mode="compare"><span data-lang="tr">Temperature neyi değiştirir?</span><span data-lang="en">What does temperature change?</span></button>
+    </div>
+
+    <form class="ask" data-role="form">
+      <input data-role="message" aria-label="Message" type="text" maxlength="120" autocomplete="off" value="küçük kedi">
+      <button type="submit" data-role="go" disabled><span data-lang="tr">Devam ettir</span><span data-lang="en">Continue it</span></button>
+    </form>
+    <div class="knobs">
+      <label data-role="temperature-row">temperature <input type="range" data-role="temperature" min="0.1" max="2" step="0.1" value="0.8"><output data-role="temperature-value">0.8</output></label>
+      <label>top-k <select data-role="topk"><option>1</option><option>5</option><option selected>40</option><option value="1000">∞</option></select></label>
+    </div>
+
+    <div class="split">
+      <div class="pane">
+        <header><span data-lang="tr">Senin verin</span><span data-lang="en">Your data</span><em data-role="counter"></em></header>
+        <div class="stage" data-role="stage" aria-live="polite"><p class="hint">…</p></div>
+      </div>
+      <div class="pane code-pane">
+        <header><span>generate.cpp</span><em>C++ → WebAssembly</em></header>
+        <pre class="code" data-role="code"></pre>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" data-role="first" aria-label="Start">⏮</button>
+      <button type="button" data-role="prev" aria-label="Previous step">◀</button>
+      <button type="button" data-role="play" aria-label="Play or pause">▶</button>
+      <button type="button" data-role="next" aria-label="Next step">▶▶</button>
+      <input type="range" class="seek" data-role="seek" min="0" max="0" value="0" aria-label="Step">
+      <select class="speed" data-role="speed" aria-label="Speed">
+        <option value="1600">0.5×</option>
+        <option value="800" selected>1×</option>
+        <option value="350">2×</option>
+        <option value="120">6×</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="papers panel">
+    <h3><span data-lang="tr">Orijinal makaleler</span><span data-lang="en">Original papers</span></h3>
+    <ul>
+      <li><a href="https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf" target="_blank" rel="noopener">Improving Language Understanding by Generative Pre-Training (GPT)</a><span>Radford et al. · OpenAI · 2018</span></li>
+      <li><a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf" target="_blank" rel="noopener">Language Models are Unsupervised Multitask Learners (GPT-2)</a><span>Radford et al. · OpenAI · 2019</span></li>
+      <li><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">Language Models are Few-Shot Learners (GPT-3)</a><span>Brown et al. · OpenAI · 2020</span></li>
+      <li><a href="https://arxiv.org/abs/1904.09751" target="_blank" rel="noopener">The Curious Case of Neural Text Degeneration</a><span>Holtzman et al. · 2019 · sampling</span></li>
+    </ul>
+  </div>
+</section>
+
 </main>
 
 <footer>© 2026 Ahmet Cevdet Bülbül</footer>
@@ -483,12 +570,14 @@
 <script src="ai/position/position.js"></script>
 <script src="ai/attention/attention.js"></script>
 <script src="ai/transformer/transformer.js"></script>
+<script src="ai/generate/generate.js"></script>
 <script src="js/ai-lab.js"></script>
 <script src="js/ai.js"></script>
 <script src="js/ai-embed.js"></script>
 <script src="js/ai-position.js"></script>
 <script src="js/ai-attention.js"></script>
 <script src="js/ai-transformer.js"></script>
+<script src="js/ai-generate.js"></script>
 <script>AI.init();</script>
 </body>
 </html>
