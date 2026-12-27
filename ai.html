@@ -51,13 +51,13 @@
     <li><a href="#embedding"><b>2</b>Embedding</a></li>
     <li><a href="#position"><b>3</b><span data-lang="tr">Konum</span><span data-lang="en">Position</span></a></li>
     <li><a href="#attention"><b>4</b>Self-attention</a></li>
-    <li><b>5</b>Transformer</li>
+    <li><a href="#transformer"><b>5</b>Transformer</a></li>
     <li><b>6</b><span data-lang="tr">Üretim</span><span data-lang="en">Generation</span></li>
     <li><b>7</b><span data-lang="tr">Eğitim</span><span data-lang="en">Training</span></li>
     <li><b>8</b><span data-lang="tr">Sohbet</span><span data-lang="en">Chat</span></li>
   </ol>
-  <p class="soon" data-lang="tr">İlk dört bölüm hazır; diğerleri sırayla eklenecek.</p>
-  <p class="soon" data-lang="en">The first four parts are ready; the others will be added one by one.</p>
+  <p class="soon" data-lang="tr">İlk beş bölüm hazır; diğerleri sırayla eklenecek.</p>
+  <p class="soon" data-lang="en">The first five parts are ready; the others will be added one by one.</p>
 </section>
 
 <section id="tokenization" class="part">
@@ -388,6 +388,90 @@
   </div>
 </section>
 
+<section id="transformer" class="part" hidden>
+  <p class="eyebrow"><span data-lang="tr">Bölüm 5</span><span data-lang="en">Part 5</span></p>
+  <h2 class="title" data-lang="tr">Transformer bloğu</h2>
+  <h2 class="title" data-lang="en">The Transformer block</h2>
+
+  <div class="explain" data-lang="tr">
+    <article class="panel">
+      <h3>Önce konuş, sonra düşün</h3>
+      <p>Bir blok iki iş yapar. <b>Çok başlı dikkat</b> ile tokenlar birbirinden bilgi toplar; her “kafa” farklı bir şeye bakabilir. Ardından <b>ileri besleme</b> katmanı her tokenı tek başına işler. Model, aynı bloğun defalarca üst üste dizilmesidir.</p>
+    </article>
+    <article class="panel">
+      <h3>Girdiyi koru, sadece değişikliği ekle</h3>
+      <p><b>Residual bağlantı</b>: katmanın çıktısı girdinin yerine geçmez, üzerine eklenir. Böylece bilgi onlarca blok boyunca kaybolmaz ve eğitim sırasında hata sinyali geriye rahatça akar.</p>
+    </article>
+    <article class="panel">
+      <h3>Sayıları dizginle</h3>
+      <p><b>Layer normalization</b> her tokenın vektörünü ortalaması 0, yayılımı 1 olacak şekilde ölçekler. Bu olmadan sayılar katman katman büyür ve eğitim dağılır.</p>
+    </article>
+  </div>
+
+  <div class="explain" data-lang="en">
+    <article class="panel">
+      <h3>Talk first, then think</h3>
+      <p>A block does two jobs. With <b>multi-head attention</b> tokens gather information from each other, and every “head” may look at something different. Then the <b>feed-forward</b> layer processes each token on its own. A model is this block stacked many times.</p>
+    </article>
+    <article class="panel">
+      <h3>Keep the input, add only the change</h3>
+      <p>The <b>residual connection</b>: a layer’s output does not replace its input, it is added to it. Information survives dozens of blocks, and during training the error signal flows back easily.</p>
+    </article>
+    <article class="panel">
+      <h3>Keep the numbers in check</h3>
+      <p><b>Layer normalization</b> rescales each token’s vector to mean 0 and spread 1. Without it the numbers grow layer after layer and training falls apart.</p>
+    </article>
+  </div>
+
+  <div class="lab panel">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-mode="flow" class="on"><span data-lang="tr">Mesajın bloktan geçiyor</span><span data-lang="en">Your message through the block</span></button>
+      <button type="button" role="tab" data-mode="size"><span data-lang="tr">Model ne kadar büyük?</span><span data-lang="en">How big is the model?</span></button>
+    </div>
+
+    <form class="ask" data-role="form">
+      <input data-role="message" aria-label="Message" type="text" maxlength="120" autocomplete="off" value="kedi süt içiyor">
+      <button type="submit" data-role="go" disabled><span data-lang="tr">Bloktan geçir</span><span data-lang="en">Run the block</span></button>
+    </form>
+
+    <div class="split">
+      <div class="pane">
+        <header><span data-lang="tr">Senin verin</span><span data-lang="en">Your data</span><em data-role="counter"></em></header>
+        <div class="stage" data-role="stage" aria-live="polite"><p class="hint">…</p></div>
+      </div>
+      <div class="pane code-pane">
+        <header><span>transformer.cpp</span><em>C++ → WebAssembly</em></header>
+        <pre class="code" data-role="code"></pre>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" data-role="first" aria-label="Start">⏮</button>
+      <button type="button" data-role="prev" aria-label="Previous step">◀</button>
+      <button type="button" data-role="play" aria-label="Play or pause">▶</button>
+      <button type="button" data-role="next" aria-label="Next step">▶▶</button>
+      <input type="range" class="seek" data-role="seek" min="0" max="0" value="0" aria-label="Step">
+      <select class="speed" data-role="speed" aria-label="Speed">
+        <option value="1600">0.5×</option>
+        <option value="800" selected>1×</option>
+        <option value="350">2×</option>
+        <option value="120">6×</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="papers panel">
+    <h3><span data-lang="tr">Orijinal makaleler</span><span data-lang="en">Original papers</span></h3>
+    <ul>
+      <li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a><span>Vaswani et al. · Google · 2017 · the Transformer</span></li>
+      <li><a href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener">Deep Residual Learning for Image Recognition</a><span>He et al. · Microsoft · 2015 · residual connections</span></li>
+      <li><a href="https://arxiv.org/abs/1607.06450" target="_blank" rel="noopener">Layer Normalization</a><span>Ba, Kiros, Hinton · 2016</span></li>
+      <li><a href="https://arxiv.org/abs/1606.08415" target="_blank" rel="noopener">Gaussian Error Linear Units (GELUs)</a><span>Hendrycks, Gimpel · 2016</span></li>
+      <li><a href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener">Language Models are Few-Shot Learners (GPT-3)</a><span>Brown et al. · OpenAI · 2020</span></li>
+    </ul>
+  </div>
+</section>
+
 </main>
 
 <footer>© 2026 Ahmet Cevdet Bülbül</footer>
@@ -398,11 +482,13 @@
 <script src="ai/embedding/embedding.js"></script>
 <script src="ai/position/position.js"></script>
 <script src="ai/attention/attention.js"></script>
+<script src="ai/transformer/transformer.js"></script>
 <script src="js/ai-lab.js"></script>
 <script src="js/ai.js"></script>
 <script src="js/ai-embed.js"></script>
 <script src="js/ai-position.js"></script>
 <script src="js/ai-attention.js"></script>
+<script src="js/ai-transformer.js"></script>
 <script>AI.init();</script>
 </body>
 </html>
