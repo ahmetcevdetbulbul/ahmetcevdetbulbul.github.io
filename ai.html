@@ -50,14 +50,14 @@
     <li class="on"><a href="#tokenization"><b>1</b>Tokenization</a></li>
     <li><a href="#embedding"><b>2</b>Embedding</a></li>
     <li><a href="#position"><b>3</b><span data-lang="tr">Konum</span><span data-lang="en">Position</span></a></li>
-    <li><b>4</b>Self-attention</li>
+    <li><a href="#attention"><b>4</b>Self-attention</a></li>
     <li><b>5</b>Transformer</li>
     <li><b>6</b><span data-lang="tr">Üretim</span><span data-lang="en">Generation</span></li>
     <li><b>7</b><span data-lang="tr">Eğitim</span><span data-lang="en">Training</span></li>
     <li><b>8</b><span data-lang="tr">Sohbet</span><span data-lang="en">Chat</span></li>
   </ol>
-  <p class="soon" data-lang="tr">İlk üç bölüm hazır; diğerleri sırayla eklenecek.</p>
-  <p class="soon" data-lang="en">The first three parts are ready; the others will be added one by one.</p>
+  <p class="soon" data-lang="tr">İlk dört bölüm hazır; diğerleri sırayla eklenecek.</p>
+  <p class="soon" data-lang="en">The first four parts are ready; the others will be added one by one.</p>
 </section>
 
 <section id="tokenization" class="part">
@@ -307,6 +307,87 @@
   </div>
 </section>
 
+<section id="attention" class="part" hidden>
+  <p class="eyebrow"><span data-lang="tr">Bölüm 4</span><span data-lang="en">Part 4</span></p>
+  <h2 class="title">Self-attention</h2>
+
+  <div class="explain" data-lang="tr">
+    <article class="panel">
+      <h3>Her token bir soru sorar</h3>
+      <p>Her tokenın vektöründen üç yeni vektör üretilir: <b>query</b> (ne arıyorum?), <b>key</b> (bende ne var?) ve <b>value</b> (seçilirsem ne vereceğim?). Üçü de eğitimle öğrenilen matrislerle çarpılarak elde edilir.</p>
+    </article>
+    <article class="panel">
+      <h3>Eşleşme → ağırlık</h3>
+      <p>Bir tokenın sorusu, kendisinin ve önceki tokenların anahtarlarıyla çarpılır. <b>Softmax</b> bu skorları toplamı 1 olan ağırlıklara çevirir. Çıktı, value vektörlerinin bu ağırlıklarla karışımıdır. Geleceğe bakmak yasaktır: model sonraki kelimeyi tahmin etmeyi öğrenecek.</p>
+    </article>
+    <article class="panel">
+      <h3>Nereye bakacağını kimse söylemez</h3>
+      <p>Matrisler başta rastgeledir ve dikkat anlamsız dağılır. İkinci sekmede küçük bir model “kedi bugün bahçede …” cümlesini bitirmeyi öğreniyor. Doğru sesi bulmak için birkaç kelime geriye, <b>hayvanın adına</b> bakması gerektiğini kendisi keşfediyor.</p>
+    </article>
+  </div>
+
+  <div class="explain" data-lang="en">
+    <article class="panel">
+      <h3>Every token asks a question</h3>
+      <p>Three new vectors are made from each token vector: a <b>query</b> (what am I looking for?), a <b>key</b> (what do I have?) and a <b>value</b> (what do I give if chosen?). Each comes from multiplying by a matrix learned in training.</p>
+    </article>
+    <article class="panel">
+      <h3>Match → weight</h3>
+      <p>A token’s query is multiplied with the keys of itself and the tokens before it. <b>Softmax</b> turns those scores into weights that add up to 1. The output is the values mixed with these weights. Looking ahead is forbidden: the model will learn to predict the next word.</p>
+    </article>
+    <article class="panel">
+      <h3>Nobody says where to look</h3>
+      <p>At first the matrices are random and attention is spread without meaning. In the second tab a tiny model learns to finish “the cat outside today says …”. It discovers on its own that to get the sound right it must look several words back, at the <b>name of the animal</b>.</p>
+    </article>
+  </div>
+
+  <div class="lab panel">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-mode="steps" class="on"><span data-lang="tr">Mesajında adım adım</span><span data-lang="en">Step by step on your message</span></button>
+      <button type="button" role="tab" data-mode="learn"><span data-lang="tr">Eğitilince nereye bakıyor?</span><span data-lang="en">Where does it look after training?</span></button>
+    </div>
+
+    <form class="ask" data-role="form">
+      <input data-role="message" aria-label="Message" type="text" maxlength="120" autocomplete="off" value="kedi süt içiyor">
+      <button type="submit" data-role="go" disabled><span data-lang="tr">Dikkati hesapla</span><span data-lang="en">Compute attention</span></button>
+    </form>
+
+    <div class="split">
+      <div class="pane">
+        <header><span data-lang="tr">Senin verin</span><span data-lang="en">Your data</span><em data-role="counter"></em></header>
+        <div class="stage" data-role="stage" aria-live="polite"><p class="hint">…</p></div>
+      </div>
+      <div class="pane code-pane">
+        <header><span data-role="filename">attention.cpp</span><em>C++ → WebAssembly</em></header>
+        <pre class="code" data-role="code"></pre>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" data-role="first" aria-label="Start">⏮</button>
+      <button type="button" data-role="prev" aria-label="Previous step">◀</button>
+      <button type="button" data-role="play" aria-label="Play or pause">▶</button>
+      <button type="button" data-role="next" aria-label="Next step">▶▶</button>
+      <input type="range" class="seek" data-role="seek" min="0" max="0" value="0" aria-label="Step">
+      <select class="speed" data-role="speed" aria-label="Speed">
+        <option value="1600">0.5×</option>
+        <option value="800" selected>1×</option>
+        <option value="350">2×</option>
+        <option value="120">6×</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="papers panel">
+    <h3><span data-lang="tr">Orijinal makaleler</span><span data-lang="en">Original papers</span></h3>
+    <ul>
+      <li><a href="https://arxiv.org/abs/1409.0473" target="_blank" rel="noopener">Neural Machine Translation by Jointly Learning to Align and Translate</a><span>Bahdanau, Cho, Bengio · 2014 · first attention</span></li>
+      <li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a><span>Vaswani et al. · Google · 2017 · self-attention</span></li>
+      <li><a href="https://transformer-circuits.pub/2021/framework/index.html" target="_blank" rel="noopener">A Mathematical Framework for Transformer Circuits</a><span>Elhage et al. · Anthropic · 2021</span></li>
+    </ul>
+  </div>
+</section>
+
 </main>
 
 <footer>© 2026 Ahmet Cevdet Bülbül</footer>
@@ -316,10 +397,12 @@
 <script src="ai/tokenizer/tokenizer.js"></script>
 <script src="ai/embedding/embedding.js"></script>
 <script src="ai/position/position.js"></script>
+<script src="ai/attention/attention.js"></script>
 <script src="js/ai-lab.js"></script>
 <script src="js/ai.js"></script>
 <script src="js/ai-embed.js"></script>
 <script src="js/ai-position.js"></script>
+<script src="js/ai-attention.js"></script>
 <script>AI.init();</script>
 </body>
 </html>
