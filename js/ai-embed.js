@@ -219,22 +219,13 @@ const panel = AI.lab(root, {
 
 AI.onShow("embedding", () => {
     panel.render();
-    Promise.all([
-        createEmbedding({ locateFile: name => "ai/embedding/" + name }),
-        file("ai/tokenizer/corpus.txt"),
-        file("ai/embedding/words.txt"),
-        file("ai/embedding/embedding.cpp")
-    ]).then(([module, corpus, wordText, source]) => {
+    Promise.all([AI.tokenModel(), file("ai/embedding/embedding.cpp")]).then(([model, source]) => {
         panel.showCode(source);
-        // let the page paint before the (one second) training blocks it
-        setTimeout(() => {
-            em = module;
-            em.ccall("em_prepare", null, ["string", "string"], [corpus, wordText]);
-            const shown = GROUPS.map(g => g.words.tr + " " + g.words.en).join(" ");
-            learning = JSON.parse(em.ccall("em_train_words", "string", ["string", "string"], [wordText, shown]));
-            panel.ready();
-            if (panel.mode === "lookup") lookupMessage(false); else panel.set(learning);
-        }, 50);
+        em = model.module;
+        const shown = GROUPS.map(g => g.words.tr + " " + g.words.en).join(" ");
+        learning = JSON.parse(em.ccall("em_train_words", "string", ["string", "string"], [model.wordText, shown]));
+        panel.ready();
+        if (panel.mode === "lookup") lookupMessage(false); else panel.set(learning);
     }).catch(err => {
         console.error(err);
         failed = true;

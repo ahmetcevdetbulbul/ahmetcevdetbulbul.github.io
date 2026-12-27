@@ -101,7 +101,7 @@ function lab(root, options) {
     root.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
         mode = b.dataset.mode;
         root.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
-        form.classList.toggle("off", mode !== options.formMode);
+        form.classList.toggle("off", !!options.formMode && mode !== options.formMode);
         pause();
         options.mode(mode);
     });
@@ -114,6 +114,22 @@ function lab(root, options) {
         message: () => q("message").value.trim(),
         set(next, autoplay) { pause(); data = next; step = 0; if (autoplay && data) play(); else render(); }
     };
+}
+
+/* ---------- token vectors, shared by the parts that need them ---------- */
+let tokens = null;
+function tokenModel() {
+    return tokens || (tokens = Promise.all([
+        createEmbedding({ locateFile: name => "ai/embedding/" + name }),
+        file("ai/tokenizer/corpus.txt"),
+        file("ai/embedding/words.txt")
+    ]).then(([module, corpus, wordText]) => new Promise(done => {
+        // let the page paint before the (one second) training blocks it
+        setTimeout(() => {
+            module.ccall("em_prepare", null, ["string", "string"], [corpus, wordText]);
+            done({ module, wordText, lookup: text => JSON.parse(module.ccall("em_lookup", "string", ["string"], [text])) });
+        }, 50);
+    })));
 }
 
 /* ---------- language and parts ---------- */
@@ -143,7 +159,7 @@ function init() {
 }
 
 return {
-    el, file, lab, init,
+    el, file, lab, init, tokenModel,
     get lang() { return lang; },
     // run `start` the first time a part is shown
     onShow(id, start) { showListeners[id] = start; }

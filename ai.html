@@ -49,15 +49,15 @@
   <ol class="roadmap">
     <li class="on"><a href="#tokenization"><b>1</b>Tokenization</a></li>
     <li><a href="#embedding"><b>2</b>Embedding</a></li>
-    <li><b>3</b><span data-lang="tr">Konum</span><span data-lang="en">Position</span></li>
+    <li><a href="#position"><b>3</b><span data-lang="tr">Konum</span><span data-lang="en">Position</span></a></li>
     <li><b>4</b>Self-attention</li>
     <li><b>5</b>Transformer</li>
     <li><b>6</b><span data-lang="tr">Üretim</span><span data-lang="en">Generation</span></li>
     <li><b>7</b><span data-lang="tr">Eğitim</span><span data-lang="en">Training</span></li>
     <li><b>8</b><span data-lang="tr">Sohbet</span><span data-lang="en">Chat</span></li>
   </ol>
-  <p class="soon" data-lang="tr">İlk iki bölüm hazır; diğerleri sırayla eklenecek.</p>
-  <p class="soon" data-lang="en">The first two parts are ready; the others will be added one by one.</p>
+  <p class="soon" data-lang="tr">İlk üç bölüm hazır; diğerleri sırayla eklenecek.</p>
+  <p class="soon" data-lang="en">The first three parts are ready; the others will be added one by one.</p>
 </section>
 
 <section id="tokenization" class="part">
@@ -225,6 +225,88 @@
   </div>
 </section>
 
+<section id="position" class="part" hidden>
+  <p class="eyebrow"><span data-lang="tr">Bölüm 3</span><span data-lang="en">Part 3</span></p>
+  <h2 class="title" data-lang="tr">Konum bilgisi</h2>
+  <h2 class="title" data-lang="en">Position</h2>
+
+  <div class="explain" data-lang="tr">
+    <article class="panel">
+      <h3>Sıra kaybolursa anlam kaybolur</h3>
+      <p>“Kedi köpeği kovaladı” ile “Köpeği kedi kovaladı” aynı parçalardan oluşur. Bir sonraki bölümde göreceğin <b>dikkat</b> mekanizması tokenlara bir küme gibi bakar; sırayı kendisi bilmez. Bu yüzden her tokenın vektörüne nerede durduğunu yazmak gerekir.</p>
+    </article>
+    <article class="panel">
+      <h3>Dalgalarla adres</h3>
+      <p>İlk Transformer, her konum için sinüs ve kosinüslerden bir vektör üretip token vektörüne <b>ekler</b>. İlk sayı çiftleri hızlı, son çiftler çok yavaş döner; saatin saniye ve akrep ibreleri gibi. Böylece her konumun kendine özgü bir deseni olur ve yakın konumlar birbirine benzer.</p>
+    </article>
+    <article class="panel">
+      <h3>Eklemek yerine döndürmek</h3>
+      <p>Bugünkü modellerin çoğu <b>RoPE</b> kullanır: sayı çiftleri, konumla orantılı bir açıyla döndürülür. Uzunluk değişmez ve iki döndürülmüş vektörün skoru yalnızca <b>aralarındaki uzaklığa</b> bağlı olur, cümlenin neresinde olduklarına değil.</p>
+    </article>
+  </div>
+
+  <div class="explain" data-lang="en">
+    <article class="panel">
+      <h3>Lose the order, lose the meaning</h3>
+      <p>“The cat chased the dog” and “the dog chased the cat” are made of the same pieces. The <b>attention</b> mechanism of the next part looks at tokens as a set; it does not know their order. So each token vector has to say where it stands.</p>
+    </article>
+    <article class="panel">
+      <h3>An address written in waves</h3>
+      <p>The first Transformer builds a vector of sines and cosines for every position and <b>adds</b> it to the token vector. The first pairs turn fast and the last ones very slowly, like the hands of a clock. Every position gets its own pattern, and neighbouring positions look alike.</p>
+    </article>
+    <article class="panel">
+      <h3>Rotate instead of add</h3>
+      <p>Most current models use <b>RoPE</b>: pairs of numbers are rotated by an angle proportional to the position. Lengths do not change, and the score of two rotated vectors depends only on the <b>distance between them</b>, not on where they are in the sentence.</p>
+    </article>
+  </div>
+
+  <div class="lab panel">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-mode="add" class="on"><span data-lang="tr">Konum vektörü ekle</span><span data-lang="en">Add a position vector</span></button>
+      <button type="button" role="tab" data-mode="rope"><span data-lang="tr">Döndürme (RoPE)</span><span data-lang="en">Rotation (RoPE)</span></button>
+    </div>
+
+    <form class="ask" data-role="form">
+      <input data-role="message" aria-label="Message" type="text" maxlength="120" autocomplete="off" value="kedi köpeği kovaladı">
+      <button type="submit" data-role="go" disabled><span data-lang="tr">Konumla</span><span data-lang="en">Add positions</span></button>
+    </form>
+
+    <div class="split">
+      <div class="pane">
+        <header><span data-lang="tr">Senin verin</span><span data-lang="en">Your data</span><em data-role="counter"></em></header>
+        <div class="stage" data-role="stage" aria-live="polite"><p class="hint">…</p></div>
+      </div>
+      <div class="pane code-pane">
+        <header><span>position.cpp</span><em>C++ → WebAssembly</em></header>
+        <pre class="code" data-role="code"></pre>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" data-role="first" aria-label="Start">⏮</button>
+      <button type="button" data-role="prev" aria-label="Previous step">◀</button>
+      <button type="button" data-role="play" aria-label="Play or pause">▶</button>
+      <button type="button" data-role="next" aria-label="Next step">▶▶</button>
+      <input type="range" class="seek" data-role="seek" min="0" max="0" value="0" aria-label="Step">
+      <select class="speed" data-role="speed" aria-label="Speed">
+        <option value="1600">0.5×</option>
+        <option value="800" selected>1×</option>
+        <option value="350">2×</option>
+        <option value="120">6×</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="papers panel">
+    <h3><span data-lang="tr">Orijinal makaleler</span><span data-lang="en">Original papers</span></h3>
+    <ul>
+      <li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need</a><span>Vaswani et al. · Google · 2017 · sinusoidal encoding</span></li>
+      <li><a href="https://arxiv.org/abs/1803.02155" target="_blank" rel="noopener">Self-Attention with Relative Position Representations</a><span>Shaw, Uszkoreit, Vaswani · Google · 2018</span></li>
+      <li><a href="https://arxiv.org/abs/2104.09864" target="_blank" rel="noopener">RoFormer: Enhanced Transformer with Rotary Position Embedding</a><span>Su et al. · 2021 · RoPE</span></li>
+    </ul>
+  </div>
+</section>
+
 </main>
 
 <footer>© 2026 Ahmet Cevdet Bülbül</footer>
@@ -233,9 +315,11 @@
 <script src="js/cursor.js"></script>
 <script src="ai/tokenizer/tokenizer.js"></script>
 <script src="ai/embedding/embedding.js"></script>
+<script src="ai/position/position.js"></script>
 <script src="js/ai-lab.js"></script>
 <script src="js/ai.js"></script>
 <script src="js/ai-embed.js"></script>
+<script src="js/ai-position.js"></script>
 <script>AI.init();</script>
 </body>
 </html>

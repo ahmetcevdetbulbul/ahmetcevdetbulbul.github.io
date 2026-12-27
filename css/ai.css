@@ -134,3 +134,14 @@ html[lang="en"] [data-lang="tr"]{display:none !important;}
 .legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:12px;color:#94a3b8;}
 .legend i{display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;}
 .stat{margin:6px 0;font:500 13.5px ui-monospace,Consolas,monospace;color:#cbd5e1;}
+
+/* position */
+.dials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+.dials figure{text-align:center;font:500 11px ui-monospace,Consolas,monospace;color:#94a3b8;}
+.dials svg{display:block;width:100%;max-width:110px;margin:0 auto 4px;}
+.rowname{margin:10px 0 5px;font:600 12px ui-monospace,Consolas,monospace;color:#94a3b8;}
+.grid16{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px;max-width:340px;}
+.grid16 i{aspect-ratio:1;border-radius:2px;}
+.shifts{width:100%;border-collapse:collapse;font:500 13px ui-monospace,Consolas,monospace;}
+.shifts th,.shifts td{padding:8px;border-bottom:1px solid rgba(255,255,255,.1);text-align:right;}
+.shifts th{color:#64748b;font-weight:600;}
