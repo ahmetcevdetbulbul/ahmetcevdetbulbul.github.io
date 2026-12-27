@@ -10,7 +10,7 @@ const LABELS = { norm1: "norm", head: "4 heads", join: "join", add1: "+ input", 
 
 // name, vocabulary, context length, vector size, layers
 const MODELS = [
-    ["bu sayfa|this page", 595, 128, 16, 3],
+    ["bu sayfa|this page", 1540, 128, 16, 3],
     ["GPT-2 small", 50257, 1024, 768, 12],
     ["GPT-2 XL", 50257, 1024, 1600, 48],
     ["GPT-3", 50257, 2048, 12288, 96]

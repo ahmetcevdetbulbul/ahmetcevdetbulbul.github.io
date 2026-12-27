@@ -3,7 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const createTokenizer = require("./tokenizer.js");
 
-const MERGES = 500;
+const MERGES = 1500;
 let failed = 0;
 const check = (name, ok, extra = "") => {
     if (!ok) failed++;

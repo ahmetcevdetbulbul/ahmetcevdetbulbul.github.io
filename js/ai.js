@@ -2,7 +2,7 @@
 (function () {
 "use strict";
 
-const MERGES = 500;
+const MERGES = 1500;
 const { el, file } = AI;
 const root = document.getElementById("tokenization");
 

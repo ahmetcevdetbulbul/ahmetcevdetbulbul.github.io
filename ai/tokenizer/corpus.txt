@@ -88,3 +88,453 @@ What are you doing? I am studying right now. I will go out soon.
 Can you help me? Of course, I am coming right away.
 What is your name? I am a model. I try to answer your questions.
 The model is learning. The learning never stops. We keep reading and training.
+
+Günaydın! Bu sabah kendimi çok iyi hissediyorum. Sen nasıl hissediyorsun?
+İyi akşamlar. Bugün gününüz nasıl geçti? Umarım her şey yolundadır.
+Merhaba arkadaşlar, bugün sizlerle yeni bir konu konuşacağız.
+Merhaba, ben yeni taşındım. Sizinle tanışmak çok güzel.
+Hoş geldiniz, lütfen içeri buyurun ve rahatınıza bakın.
+Nasılsın bakalım, uzun zamandır görüşemedik. Neler yapıyorsun?
+Teşekkür ederim, ben de iyiyim. Ailen nasıl, herkes iyi mi?
+Kusura bakmayın, biraz geç kaldım çünkü yolda çok trafik vardı.
+Özür dilerim, seni duyamadım. Bir daha söyler misin?
+Rica ederim, ne zaman istersen yardımcı olurum.
+Lütfen kapıyı kapatır mısınız? İçerisi biraz soğuk oldu.
+Bana bir bardak su verebilir misin? Çok susadım.
+Saat kaç oldu? Sanırım artık gitmemiz gerekiyor.
+Bugün günlerden ne? Bugün pazartesi, yarın salı olacak.
+Çarşamba günü toplantımız var, perşembe günü boşum.
+Cuma akşamı sinemaya, cumartesi sabahı pazara gideceğiz.
+Pazar günleri geç kalkmayı ve uzun kahvaltı yapmayı severim.
+Ocak ve şubat aylarında hava soğuk olur, temmuz ayında ise çok sıcak olur.
+Geçen hafta İzmir'e gittim, gelecek hafta Antalya'ya gideceğim.
+Dün bütün gün evde kaldım ve odamı temizledim.
+Yarın sabah erkenden kalkıp işe gitmem gerekiyor.
+Bu akşam yemekte ne var? Annem sebze yemeği ve pilav yapmış.
+Akşam yemeğinden sonra ailemle birlikte çay içtik.
+Kahvaltıda peynir, zeytin, yumurta ve taze ekmek yedik.
+Öğle yemeğini iş yerinde arkadaşlarımla birlikte yerim.
+Marketten süt, ekmek, meyve ve sebze almam lazım.
+Yeni bir telefon almak istiyorum ama fiyatı biraz yüksek.
+Bu gömleğin daha büyük bedeni var mı? Bu bana küçük geldi.
+Ne kadar tutuyor? Kredi kartı ile ödeyebilir miyim?
+Evimiz küçük ama çok rahat ve aydınlık.
+Odamda bir yatak, bir masa, bir sandalye ve büyük bir dolap var.
+Mutfak temiz, salon geniş, bahçe ise yemyeşil.
+Pencereyi açınca içeriye temiz hava doldu.
+Çocuk okuldan eve geldi ve hemen ödevini yapmaya başladı.
+Küçük çocuklar bahçede top oynuyor ve gülüyorlar.
+Öğrenciler sınıfta sessizce ders çalışıyorlar.
+Yarın önemli bir sınavım var, bu yüzden bu gece çalışmam gerekiyor.
+Üniversitede mühendislik okuyorum ve dersler oldukça zor.
+Öğretmenimiz bize her konuyu sabırla ve açıkça anlatır.
+Kütüphanede sessiz bir köşe bulup kitap okudum.
+Bu roman çok güzel, sonunu merak ediyorum.
+Hikayede küçük bir kız ve onun yaşlı dedesi anlatılıyor.
+Babam her sabah gazete okur ve kahve içer.
+Annem bir hastanede doktor olarak çalışıyor.
+Ablam hemşire, abim ise bir şirkette yazılım geliştiriyor.
+Dedem ve ninem köyde yaşıyorlar, yazın onları ziyarete gideriz.
+Kardeşim bisiklet sürmeyi yeni öğrendi ve çok mutlu.
+Ailemizde herkes birbirine yardım eder.
+Arkadaşım beni doğum gününe davet etti, ona güzel bir hediye alacağım.
+Seni çok özledim, ne zaman görüşebiliriz?
+Hafta sonu müsaitsen birlikte yürüyüşe çıkalım.
+Harika bir fikir, ben de tam bunu düşünüyordum.
+Bilmiyorum, biraz düşünmem gerekiyor.
+Bence haklısın, ama başka bir yol daha olabilir.
+Bu soru gerçekten zor, cevabını kimse bilmiyor.
+Anlamadım, lütfen daha yavaş konuşur musunuz?
+Elbette, tekrar anlatayım. Önce dikkatlice dinleyin.
+Sorun değil, herkes hata yapabilir. Önemli olan öğrenmektir.
+Her gün biraz çalışırsan zamanla çok şey öğrenirsin.
+Başarmak istiyorsan sabırlı olmalı ve vazgeçmemelisin.
+Bugün kendimi yorgun hissediyorum, erken uyuyacağım.
+Başım ağrıyor, galiba biraz hasta oldum.
+Doktora gittim, bol su içmemi ve dinlenmemi söyledi.
+Spor yapmak sağlık için çok faydalıdır.
+Her sabah yarım saat yürümek insanı dinç tutar.
+Hava bugün güneşli ama biraz rüzgarlı.
+Dışarıda yağmur yağıyor, şemsiyeni almayı unutma.
+Gece kar yağdı ve her yer bembeyaz oldu.
+İlkbaharda ağaçlar çiçek açar ve kuşlar öter.
+Yaz tatilinde deniz kenarında güzel günler geçirdik.
+Ormanda yürürken bir sincap ve birkaç kuş gördük.
+Köpeğimiz bizi görünce sevinçle kuyruğunu salladı.
+Kedim bütün gün uyuyor, gece ise evin içinde koşuyor.
+Hayvanları seviyorum, onlara iyi davranmalıyız.
+Otobüs durağında on dakika bekledim.
+Trenle yolculuk yapmak hem rahat hem de keyiflidir.
+Uçağımız saat sekizde kalkacak, havaalanına erken gitmeliyiz.
+Araba kullanırken emniyet kemeri takmak gerekir.
+Şehrin merkezinde büyük bir meydan ve eski bir cami var.
+Bu sokakta küçük bir fırın ve bir kitapçı bulunuyor.
+Postane nerede? Düz gidin, sonra sağa dönün.
+İşe her gün metro ile gidip geliyorum.
+Toplantı sabah dokuzda başlayacak, lütfen geç kalmayın.
+Raporu bitirdim ve size e-posta ile gönderdim.
+Bilgisayarım yavaş çalışıyor, sanırım hafızası dolmuş.
+İnternet bağlantısı koptu, modemi yeniden başlattım.
+Telefonumun şarjı bitti, şarj aletini gördün mü?
+Yeni bir program yazdım ve hatalarını düzeltiyorum.
+Yapay zeka artık hayatımızın birçok alanında kullanılıyor.
+Robotlar fabrikalarda insanlarla birlikte çalışıyor.
+Bilim insanları yeni bir gezegen keşfettiklerini açıkladı.
+Müzik dinlemek beni rahatlatıyor.
+Akşamları gitar çalıyorum ve şarkı söylüyorum.
+Televizyonda güzel bir belgesel vardı, sonuna kadar izledim.
+Resim yapmayı küçükken dedemden öğrendim.
+Fotoğraf çekmek için sahile indik ve gün batımını bekledik.
+Güneş battı, gökyüzü turuncu ve mor renklere büründü.
+Kırmızı elma, sarı muz, yeşil salatalık ve mor patlıcan aldım.
+Masanın üstünde beyaz bir tabak ve mavi bir bardak duruyor.
+Bir, iki, üç, dört, beş, altı, yedi, sekiz, dokuz, on.
+Yirmi otuz kırk elli altmış yetmiş seksen doksan yüz bin milyon.
+
+Good morning! I feel very good this morning. How do you feel?
+Good evening. How was your day today? I hope everything is all right.
+Hello everyone, today we will talk about a new topic.
+Hello, I have just moved here. It is very nice to meet you.
+Welcome, please come in and make yourself comfortable.
+How have you been? We have not seen each other for a long time.
+Thank you, I am doing well too. How is your family, is everyone fine?
+I am sorry, I am a little late because there was a lot of traffic.
+Sorry, I could not hear you. Could you say that again?
+You are welcome, I am happy to help you whenever you want.
+Could you please close the door? It is getting a bit cold in here.
+Can you give me a glass of water? I am very thirsty.
+What time is it? I think we should be going now.
+What day is it today? Today is Monday and tomorrow will be Tuesday.
+We have a meeting on Wednesday, and I am free on Thursday.
+On Friday evening we go to the cinema, on Saturday morning to the market.
+On Sunday I like to get up late and have a long breakfast.
+It is cold in January and February, and very hot in July.
+Last week I went to the coast, and next week I will visit my friends.
+Yesterday I stayed at home all day and cleaned my room.
+I need to get up early tomorrow and go to work.
+What is for dinner tonight? My mother made vegetables and rice.
+After dinner we drank tea together with the whole family.
+For breakfast we had cheese, eggs, olives and fresh bread.
+I usually have lunch at work with my friends.
+I need to buy some milk, bread, fruit and vegetables from the shop.
+I would like to get a new phone, but the price is a little high.
+Do you have this shirt in a larger size? This one is too small for me.
+How much is it? Can I pay by credit card?
+Our house is small but very comfortable and full of light.
+There is a bed, a desk, a chair and a big cupboard in my room.
+The kitchen is clean, the living room is wide and the garden is green.
+When I opened the window, fresh air came into the house.
+The child came home from school and started doing his homework.
+The children are playing with a ball in the park and laughing.
+The students are studying quietly in the classroom.
+I have an important exam tomorrow, so I have to study tonight.
+I am studying engineering at the university and the classes are hard.
+Our teacher explains every subject clearly and with patience.
+I found a quiet corner in the library and read a book.
+This story is very good and I want to know how it ends.
+The book tells about a little girl and her old grandfather.
+My father reads the newspaper and drinks coffee every morning.
+My mother works as a doctor in a hospital.
+My sister is a nurse and my brother writes software for a company.
+My grandparents live in a village and we visit them in the summer.
+My little brother has just learned to ride a bicycle and he is happy.
+Everyone in our family helps each other.
+My friend invited me to a birthday party, so I will buy a present.
+I missed you so much, when can we meet?
+If you are free at the weekend, let us go for a walk together.
+That is a great idea, I was thinking the same thing.
+I do not know, I need some time to think about it.
+I think you are right, but there could be another way.
+This question is really hard and nobody knows the answer.
+I did not understand, could you please speak more slowly?
+Of course, let me explain it again. First, listen carefully.
+No problem, everyone makes mistakes. The important thing is to learn.
+If you study a little every day, you will learn many things in time.
+If you want to succeed, you should be patient and never give up.
+I feel tired today, so I will go to bed early.
+I have a headache, I think I am getting sick.
+I saw a doctor, who told me to drink plenty of water and rest.
+Doing sports is very good for your health.
+Walking for half an hour every morning keeps people fit.
+It is sunny today but a little windy.
+It is raining outside, do not forget your umbrella.
+It snowed during the night and everything turned white.
+In spring the trees bloom and the birds sing.
+We spent some lovely days by the sea during the summer holiday.
+While walking in the forest we saw a squirrel and some birds.
+Our dog was so happy to see us that it wagged its tail.
+My cat sleeps all day and runs around the house at night.
+I love animals and we should always be kind to them.
+I waited at the bus stop for ten minutes.
+Travelling by train is both comfortable and pleasant.
+Our plane leaves at eight, so we should get to the airport early.
+You should always wear a seat belt when you drive a car.
+There is a big square and an old church in the centre of the city.
+There is a small bakery and a book shop on this street.
+Where is the post office? Go straight ahead and then turn right.
+I take the train to work and back every day.
+The meeting will start at nine in the morning, please do not be late.
+I finished the report and sent it to you by email.
+My computer is running slowly, I think its memory is full.
+The internet connection was lost, so I restarted the router.
+The battery of my phone is empty, have you seen the charger?
+I wrote a new program and now I am fixing the problems in it.
+Artificial intelligence is now used in many parts of our lives.
+Robots work together with people in factories.
+Scientists announced that they have discovered a new planet.
+Listening to music helps me relax.
+In the evenings I play the guitar and sing songs.
+There was a great film on television and I watched it to the end.
+I learned to paint from my grandfather when I was a child.
+We went down to the beach to take photos of the sunset.
+The sun went down and the sky turned orange and purple.
+I bought red apples, yellow bananas and green cucumbers.
+There is a white plate and a blue glass on the table.
+One, two, three, four, five, six, seven, eight, nine, ten.
+Twenty thirty forty fifty sixty seventy eighty ninety hundred thousand million.
+
+My father eats rice.
+My brother eats bread.
+My brother eats banana.
+Kardeşim at besliyor.
+My mother eats cheese.
+Tavşan süt içiyor.
+Annem sıcak ayran içiyor.
+Küçük kuş bahçede uyuyor.
+Yeşil renk çok güzel.
+The cat runs in the forest.
+Fresh cheese is very tasty.
+Taze pilav çok lezzetli.
+At kahve içiyor.
+The color yellow is very nice.
+The hungry lion eats banana.
+Kardeşim kuş besliyor.
+Annem pilav yiyor.
+The horse drinks milk.
+Babam sıcak çay içiyor.
+The horse drinks juice.
+Kardeşim sıcak süt içiyor.
+Kardeşim otobüs ile geliyor.
+The train waits on the road.
+Fresh rice is very tasty.
+Babam kedi besliyor.
+Bir bardak çay istiyorum.
+My brother feeds the cat.
+Bir bardak su istiyorum.
+The dog runs in the forest.
+Aç at elma yiyor.
+My brother drinks hot water.
+The yellow bus goes fast.
+Bir bardak kahve istiyorum.
+A glass of milk please.
+My mother drinks hot juice.
+Dedem kuş besliyor.
+Mavi gemi hızlı gidiyor.
+The plane waits on the road.
+My father eats apple.
+The horse drinks coffee.
+The hungry cat eats soup.
+Beyaz araba hızlı gidiyor.
+Uçak yolda duruyor.
+My father drinks hot coffee.
+The red train goes fast.
+The little rabbit sleeps in the garden.
+Babam araba ile geliyor.
+Taze peynir çok lezzetli.
+The hungry cat eats banana.
+Kardeşim at besliyor.
+Otobüs yolda duruyor.
+A glass of coffee please.
+My brother feeds the rabbit.
+Annem sıcak süt içiyor.
+Bir bardak çay istiyorum.
+Annem sıcak ayran içiyor.
+The little lion sleeps in the garden.
+A glass of juice please.
+Fresh rice is very tasty.
+Babam gemi ile geliyor.
+Dedem köpek besliyor.
+Kedi ayran içiyor.
+Köpek ormanda koşuyor.
+Dedem araba ile geliyor.
+My aunt comes by car.
+Araba yolda duruyor.
+Taze pilav çok lezzetli.
+Dedem köpek besliyor.
+Tren yolda duruyor.
+Kedi ayran içiyor.
+Mavi renk çok güzel.
+The color red is very nice.
+Yeşil tren hızlı gidiyor.
+The train waits on the road.
+My grandpa comes by bus.
+My father drinks hot coffee.
+Teyzem araba ile geliyor.
+Babam sıcak su içiyor.
+Fresh rice is very tasty.
+Babam araba ile geliyor.
+Aç at muz yiyor.
+Fresh banana is very tasty.
+Aslan ormanda koşuyor.
+The car waits on the road.
+The little cat sleeps in the garden.
+My father feeds the dog.
+Bir bardak çay istiyorum.
+My aunt feeds the bird.
+Bir bardak ayran istiyorum.
+The hungry horse eats bread.
+Aç tavşan çorba yiyor.
+Uçak yolda duruyor.
+Teyzem sıcak kahve içiyor.
+The train waits on the road.
+Taze pilav çok lezzetli.
+The bus waits on the road.
+The rabbit drinks coffee.
+My grandpa eats cheese.
+Teyzem at besliyor.
+The little lion sleeps in the garden.
+The little bird sleeps in the garden.
+Dedem kuş besliyor.
+A glass of water please.
+Yeşil renk çok güzel.
+My brother comes by car.
+The bus waits on the road.
+The hungry bird eats rice.
+Dedem sıcak ayran içiyor.
+The rabbit drinks water.
+Araba yolda duruyor.
+My grandpa eats bread.
+Kedi çay içiyor.
+Kuş ayran içiyor.
+Küçük aslan bahçede uyuyor.
+The ship waits on the road.
+Annem sıcak su içiyor.
+Annem pilav yiyor.
+Annem kuş besliyor.
+Aç tavşan ekmek yiyor.
+My grandpa drinks hot water.
+The yellow plane goes fast.
+Küçük köpek bahçede uyuyor.
+Aç at elma yiyor.
+My grandpa comes by ship.
+Bir bardak kahve istiyorum.
+The cat runs in the forest.
+The red train goes fast.
+A glass of tea please.
+Bir bardak süt istiyorum.
+The hungry dog eats cheese.
+The color green is very nice.
+The blue car goes fast.
+Beyaz gemi hızlı gidiyor.
+My father comes by plane.
+A glass of coffee please.
+Aslan ormanda koşuyor.
+The yellow plane goes fast.
+Tren yolda duruyor.
+Kardeşim araba ile geliyor.
+The bird drinks coffee.
+Dedem uçak ile geliyor.
+Taze elma çok lezzetli.
+Aç köpek muz yiyor.
+Köpek ormanda koşuyor.
+A glass of juice please.
+Sarı renk çok güzel.
+Kuş ormanda koşuyor.
+The red bus goes fast.
+Taze peynir çok lezzetli.
+Bir bardak su istiyorum.
+The horse runs in the forest.
+Aslan ormanda koşuyor.
+The green ship goes fast.
+Dedem kedi besliyor.
+A glass of milk please.
+Köpek ormanda koşuyor.
+The cat drinks tea.
+The little horse sleeps in the garden.
+My aunt eats rice.
+My aunt drinks hot tea.
+Köpek su içiyor.
+My aunt comes by train.
+My grandpa comes by plane.
+Kardeşim sıcak kahve içiyor.
+Kardeşim uçak ile geliyor.
+Dedem peynir yiyor.
+The rabbit runs in the forest.
+Köpek süt içiyor.
+Taze ekmek çok lezzetli.
+The dog runs in the forest.
+Teyzem sıcak çay içiyor.
+The little rabbit sleeps in the garden.
+Fresh soup is very tasty.
+My brother feeds the horse.
+Küçük at bahçede uyuyor.
+Kardeşim araba ile geliyor.
+The lion runs in the forest.
+The car waits on the road.
+Küçük köpek bahçede uyuyor.
+Annem ekmek yiyor.
+Dedem sıcak süt içiyor.
+The horse runs in the forest.
+The lion drinks tea.
+Kırmızı gemi hızlı gidiyor.
+Mavi renk çok güzel.
+The cat runs in the forest.
+Fresh apple is very tasty.
+Kardeşim sıcak kahve içiyor.
+Küçük kuş bahçede uyuyor.
+Araba yolda duruyor.
+Tren yolda duruyor.
+Kırmızı renk çok güzel.
+Babam at besliyor.
+Kardeşim sıcak ayran içiyor.
+My father drinks hot juice.
+My brother comes by train.
+The white train goes fast.
+Babam sıcak çay içiyor.
+My father drinks hot coffee.
+At ormanda koşuyor.
+Dedem uçak ile geliyor.
+My grandpa eats banana.
+Babam uçak ile geliyor.
+Teyzem sıcak ayran içiyor.
+Dedem sıcak su içiyor.
+My mother feeds the bird.
+My grandpa drinks hot coffee.
+Sarı araba hızlı gidiyor.
+A glass of water please.
+The lion runs in the forest.
+Küçük tavşan bahçede uyuyor.
+The little horse sleeps in the garden.
+Dedem elma yiyor.
+Kedi çay içiyor.
+The lion drinks juice.
+My aunt comes by plane.
+My grandpa drinks hot juice.
+Yeşil renk çok güzel.
+Aç at muz yiyor.
+Sarı renk çok güzel.
+Aç aslan pilav yiyor.
+Dedem uçak ile geliyor.
+Teyzem elma yiyor.
+My aunt comes by plane.
+The little horse sleeps in the garden.
+Aç köpek çorba yiyor.
+Dedem otobüs ile geliyor.
+The little horse sleeps in the garden.
+Taze ekmek çok lezzetli.
+The little dog sleeps in the garden.
+The plane waits on the road.
+Kardeşim kedi besliyor.
+Aç at muz yiyor.
+Küçük kedi bahçede uyuyor.
+My grandpa feeds the bird.
+Küçük aslan bahçede uyuyor.
+The dog runs in the forest.
+Aç kuş ekmek yiyor.
+Kuş ormanda koşuyor.
+Köpek çay içiyor.
+
+Kedi köpeği kovaladı. Köpek kediyi kovaladı.
+Aslan tavşanı kovaladı ama tavşan kaçtı.
+Çocuk köpeği sevdi, köpeği çok mutlu oldu.
+Köpeği gezdirmeye çıkardım, kedi evde kaldı.

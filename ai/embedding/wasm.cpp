@@ -27,7 +27,7 @@ EMSCRIPTEN_KEEPALIVE
 void em_prepare(const char* tokenizerText, const char* wordText) {
     trace::on = false;
     tokenizer = Tokenizer();
-    train(tokenizer, tokenizerText, 500);
+    train(tokenizer, tokenizerText, 1500);
     Sentences text;
     for (const std::string& source : {std::string(tokenizerText), std::string(wordText)})
         for (const std::string& line : linesOf(source)) text.push_back(encode(tokenizer, line));
